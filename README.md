@@ -16,17 +16,25 @@
 
 ## 从记一笔到看懂这个月
 
-| 打开看明细 | 边算边记 | 看钱花在哪 |
-| :---: | :---: | :---: |
-| [![首页显示月收支、预算和每日明细](docs/images/home.png)](docs/images/home.png) | [![用加减乘除计算消费金额](docs/images/entry.png)](docs/images/entry.png) | [![按分类、趋势和排行查看支出](docs/images/stats.png)](docs/images/stats.png) |
-| 今天的开销和本月结余放在一起 | `18×2＋12÷3－5`，算好直接记 ¥35 | 点开分类，追到具体那一笔 |
+两杯咖啡，每杯 ¥18。三个人平摊 ¥12 的配送费，再用一张 ¥5 的优惠券。点明细页的「＋」，直接输入 `18×2＋12÷3－5`，把算出的 **¥35** 记到咖啡分类。月底再从「统计」查看分类占比和支出趋势。
+
+<p align="center">
+  <a href="docs/images/home.png"><img src="docs/images/home.png" width="32%" alt="首页显示月收支、预算和每日明细"></a>
+  <a href="docs/images/entry.png"><img src="docs/images/entry.png" width="32%" alt="用加减乘除计算消费金额"></a>
+  <a href="docs/images/stats.png"><img src="docs/images/stats.png" width="32%" alt="按分类、趋势和排行查看支出"></a>
+</p>
+<p align="center"><sub>每日明细　 · 　算式记账　 · 　收支统计</sub></p>
 
 ## 预算、查账和换手机
 
-| 还剩多少钱 | 找回一笔旧账 | 两台设备都改过 |
-| :---: | :---: | :---: |
-| [![总预算和各分类的使用进度](docs/images/budget.png)](docs/images/budget.png) | [![按日期、金额、分类和支付方式筛选咖啡账单](docs/images/search.png)](docs/images/search.png) | [![逐笔比对本机与云端的差异](docs/images/sync.png)](docs/images/sync.png) |
-| 总预算 ¥5,000，已用 ¥3,280，还剩 ¥1,720 | 把日期、金额、分类和支付方式组合起来查 | 逐笔选本机或云端，核对后再合并 |
+预算 ¥5,000，已用 ¥3,280，还剩 **¥1,720**。想查咖啡花了多少，可以同时筛选日期、分类、支付方式和金额。如果两台设备都改了同一笔账，还可以逐笔对比，选好要保留的版本再合并。
+
+<p align="center">
+  <a href="docs/images/budget.png"><img src="docs/images/budget.png" width="32%" alt="总预算和各分类的使用进度"></a>
+  <a href="docs/images/search.png"><img src="docs/images/search.png" width="32%" alt="按日期、金额、分类和支付方式筛选咖啡账单"></a>
+  <a href="docs/images/sync.png"><img src="docs/images/sync.png" width="32%" alt="逐笔比对本机与云端的差异"></a>
+</p>
+<p align="center"><sub>分类预算　 · 　组合筛选　 · 　同步冲突对比</sub></p>
 
 以上均为示例数据，点击截图可查看原图。
 
