@@ -1,0 +1,27 @@
+{
+  "name": "xiaoju-yibi-ledger",
+  "version": "1.5.5",
+  "private": true,
+  "description": "小橘记一笔原生微信小程序，开发辅助命令使用 Node.js",
+  "scripts": {
+    "setup": "node tools/setup.cjs",
+    "pretest": "node tools/setup.cjs",
+    "prepreview": "node tools/setup.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "assets": "node tools/assets.cjs",
+    "check:media": "node tools/media-budget.cjs",
+    "images:build": "node tools/images/build.cjs",
+    "images:use": "node tools/images/build.cjs --use",
+    "images:offline": "node tools/images/build.cjs --offline",
+    "preview": "node tools/build-preview.cjs",
+    "test:preview": "npm run preview && node tests/preview.cjs && node tests/v14-preview.cjs && node tests/manage-preview.cjs && node tests/profile-preview.cjs && node tests/identity-preview.cjs && node tests/help-preview.cjs && node tests/about-preview.cjs && node tests/v155-preview.cjs"
+  },
+  "devDependencies": {
+    "miniprogram-compiler": "0.2.3",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

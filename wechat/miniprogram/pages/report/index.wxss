@@ -1,0 +1,32 @@
+.report-top {margin-top:11rpx;}
+.report-top .segments view {min-width:103rpx;font-size:26rpx;padding:10rpx 18rpx;}
+.date-nav>view {padding:0 17rpx;font-size:50rpx;line-height:72rpx;}
+.report-cover {margin-top:20rpx;border-radius:36rpx;padding:15rpx 28rpx 28rpx 34rpx;background:linear-gradient(140deg,#ffedbd,#ffcf68 84%);color:#603718;font-size:25rpx;}
+.report-cover image {width:205rpx;height:192rpx;}
+.report-net {font-size:55rpx;line-height:1.2;font-weight:750;margin:12rpx 0;word-break:break-all;}
+.report-pair {padding-top:19rpx;border-top:1rpx solid #fff0c2;}
+.report-pair view {word-break:break-all;font-size:23rpx;padding-right:10rpx;}
+.report-pair text,.report-rates text {display:block;font-size:35rpx;font-weight:650;line-height:1.55;word-break:break-all;}
+.report-rates {padding:25rpx 0;text-align:center;color:#725f52;font-size:25rpx;}
+.report-rates text {color:#382315;}
+.report-rates view+view {border-left:2rpx solid #eee6dc;}
+.bars,.report-rank {padding:28rpx;}
+.chart-bars {display:flex;margin:29rpx 0;}
+.month-col {width:8.333%;text-align:center;font-size:23rpx;color:#7b6c5f;}
+.shape {height:225rpx;display:flex;justify-content:center;align-items:flex-end;border-bottom:2rpx solid #eee7db;margin-bottom:12rpx;}
+.shape view {width:14rpx;margin:1rpx;border-radius:8rpx 8rpx 0 0;}
+.shape.focused {background:#fffae4;}
+.bar-key {border-radius:100%;width:18rpx;height:18rpx;margin:0 8rpx 0 21rpx;}
+.cost {background:#ffbe40;}
+.gain {background:#63cbb9;}
+.dims {font-size:25rpx;color:#76685d;}
+.dims view {padding:11rpx 17rpx;border-radius:30rpx;}
+.dims .active {background:#ffefc2;color:#482911;font-weight:600;}
+.filters {margin:21rpx 0;font-size:26rpx;}
+.filters picker {background:#faf7f1;margin-right:18rpx;padding:12rpx 15rpx;border-radius:17rpx;}
+.filters image {margin-left:9rpx;width:26rpx;height:26rpx;}
+.rank-line {margin-top:29rpx;font-size:28rpx;}
+.rank-line image {width:67rpx;height:67rpx;margin-right:20rpx;}
+.ranking-base {border-radius:15rpx;height:14rpx;background:#f5efe9;margin-top:10rpx;}
+.ranking-base view {border-radius:15rpx;height:100%;background:#ffcb4b;}
+.comparison {text-align:right;font-size:26rpx;}

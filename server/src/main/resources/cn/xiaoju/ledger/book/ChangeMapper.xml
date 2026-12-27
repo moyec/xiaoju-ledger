@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xiaoju.ledger.book.ChangeMapper">
+    <!-- 写入时取原排序值。下发时按排序索引计算最终数组下标，恢复到列表中间也能保持顺序。 -->
+    <select id="rows" resultType="cn.xiaoju.ledger.book.DetailMapper$RecordRow">
+        SELECT r.record_id, DATE_FORMAT(r.record_date, '%Y-%m-%d') AS local_date,
+               TIME_FORMAT(r.record_time, '%H:%i') AS local_time, r.kind, r.category_id,
+               r.wallet_id, r.amount_fen, r.note,
+               <choose>
+                   <when test="listIndex">
+                       (SELECT COUNT(*) FROM xj_record p
+                        WHERE p.account_id = r.account_id AND p.sort_order > r.sort_order)
+                   </when>
+                   <otherwise>r.sort_order</otherwise>
+               </choose> AS position
+        FROM xj_record r
+        WHERE r.account_id = #{accountId} AND r.record_id IN
+        <foreach collection="ids" item="id" separator="," open="(" close=")">#{id}</foreach>
+        ORDER BY r.sort_order DESC
+    </select>
+</mapper>

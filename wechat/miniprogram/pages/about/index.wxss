@@ -1,0 +1,130 @@
+.about-screen {
+  background: linear-gradient(180deg, #fff6e5 170rpx, #fcfaf8 760rpx);
+}
+.about-screen .topbar {
+  background: #fff6e5;
+}
+.about-brand {
+  text-align: center;
+  padding: 54rpx 0 34rpx;
+}
+.about-art {
+  position: relative;
+  width: 252rpx;
+  margin: 0 auto;
+}
+.about-cat {
+  width: 100%;
+  height: 216rpx;
+}
+.about-paw {
+  position: absolute;
+  width: 45rpx;
+  height: 45rpx;
+  opacity: .46;
+}
+.about-left {
+  top: 76rpx;
+  left: -86rpx;
+  transform: rotate(-27deg);
+}
+.about-right {
+  top: 17rpx;
+  right: -69rpx;
+  transform: rotate(24deg);
+}
+.about-name {
+  margin-top: 16rpx;
+  color: #482913;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+.about-version {
+  margin-top: 6rpx;
+  color: #85654c;
+  font-size: 26rpx;
+}
+.about-notes {
+  padding: 0 30rpx;
+}
+.about-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 36rpx 0;
+}
+.about-item + .about-item {
+  border-top: 1rpx solid #f1ece5;
+}
+.about-icon {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 68rpx;
+  height: 68rpx;
+  margin-right: 22rpx;
+  border-radius: 22rpx;
+  background: #ffefdc;
+}
+.about-icon image {
+  width: 46rpx;
+  height: 46rpx;
+}
+.about-sync {
+  background: #e7f4ec;
+}
+.about-sync image {
+  width: 40rpx;
+  height: 40rpx;
+}
+.about-vip {
+  background: #fff3ce;
+}
+.about-title {
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+  font-weight: 650;
+  color: #302219;
+}
+.about-line {
+  font-size: 27rpx;
+  line-height: 1.65;
+  color: #63564d;
+}
+.about-links {
+  justify-content: center;
+  margin-top: 26rpx;
+}
+.about-link {
+  min-height: 44px;
+  padding: 20rpx 33rpx;
+  font-size: 27rpx;
+  font-weight: 550;
+  color: #915008;
+}
+.about-link .chev {
+  width: 13rpx;
+  height: 13rpx;
+  margin: 0 0 0 10rpx;
+}
+.about-divider {
+  height: 24rpx;
+  width: 1px;
+  background: #e3d8cb;
+}
+/* 按扣除导航栏和手势区后的高度调整留白，正文可换行，底部入口保留触控高度。 */
+.about-compact .about-brand { padding: 24rpx 0 18rpx; }
+.about-compact .about-art { width: 210rpx; }
+.about-compact .about-cat { height: 180rpx; }
+.about-compact .about-item { padding: 28rpx 0; }
+.about-compact .about-links { margin-top: 14rpx; }
+.about-short .about-brand { padding: 16rpx 0 10rpx; }
+.about-short .about-art { width: 184rpx; }
+.about-short .about-cat { height: 158rpx; }
+.about-short .about-name { margin-top: 10rpx; }
+.about-short .about-item { padding: 25rpx 0; }
+@media (max-width: 350px) {
+  .about-version, .about-line { font-size: 12px; }
+  .about-title { font-size: 14px; }
+  .about-link { font-size: 13px; }
+}

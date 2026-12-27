@@ -1,0 +1,41 @@
+<view class="entry {{ui.compact?'compact':''}} {{ui.short?'short':''}}" style="padding-top:{{ui.head}}px;padding-bottom:{{ui.safe}}px">
+  <view class="topbar" style="{{ui.header}}"><view class="navline" style="height:{{ui.nav}}px"><view class="back-hit" bindtap="back" aria-label="取消"><image class="back" src="/assets/close.png"/></view><view wx:if="{{historical && !editing}}" class="today-link" bindtap="today">记今天</view><text class="nav-title">{{editing?'编辑账单':historical?'补记账单':'记一笔'}}</text></view></view>
+  <view class="kinds"><view class="{{kind==='out'?'active':''}}" data-kind="out" bindtap="kindChanged">支出</view><view class="{{kind==='in'?'active':''}}" data-kind="in" bindtap="kindChanged">收入</view></view>
+  <view wx:if="{{result}}" class="amount math {{amount.length>16?'long-formula':''}}" bindlongpress="clear">
+    <view class="expression">{{amount}}</view>
+    <view class="answer">{{result}}</view>
+  </view>
+  <view wx:else class="amount {{amount.length>10?'small-amount':''}}" bindlongpress="clear"><text>¥</text><view class="formula">{{amount||'0.00'}}</view><view class="cursor"></view></view>
+  <scroll-view class="category-scroll" scroll-y enhanced show-scrollbar="{{true}}" style="height:{{ui.categoryHeight}}rpx">
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="id" style="height:{{ui.tile}}rpx" class="category {{cat===item.id?'selected':''}}" bindtap="category" bindlongpress="pin" data-id="{{item.id}}" hover-class="pressed">
+        <view style="width:{{ui.iconSize}}rpx;height:{{ui.iconSize}}rpx" class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+        <text class="ellipsis">{{item.name}}</text><view class="recent-mark {{item.pinned?'pinned':''}}" wx:if="{{item.pinned || item.recent}}">{{item.pinned?'置顶':'常用'}}</view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="entry-bottom" style="padding-bottom:{{ui.safe}}px">
+    <view class="meta">
+      <view class="note row"><image class="ico" src="/assets/pencil.png"/><input class="grow" value="{{note}}" maxlength="80" placeholder="添加备注" bindinput="noteChanged" confirm-type="done"/></view>
+      <view class="options">
+        <view class="option when {{historical && !editing?'past-date':''}}">
+          <picker mode="date" value="{{date}}" start="1900-01-01" end="2199-12-31" bindchange="dateChanged"><view class="row"><image class="ico" src="/assets/calendar.png"/>{{display}}</view></picker>
+          <picker mode="time" value="{{time}}" bindchange="timeChanged"><view class="entry-time">{{time}}</view></picker>
+        </view>
+        <picker class="pay-picker" range="{{wallets}}" range-key="name" value="{{wallet}}" bindchange="walletChanged"><view class="option">
+          <image wx:if="{{wallets[wallet] && wallets[wallet].icon}}" class="ico" src="/assets/pay-{{wallets[wallet].icon}}.png" mode="aspectFit"/>
+          <text class="grow ellipsis">{{wallets[wallet].name}}</text><view class="chev"></view>
+        </view></picker>
+      </view>
+    </view>
+    <view class="keypad">
+      <view class="keys">
+        <view wx:for="{{keys}}" wx:key="*this" class="key {{item==='again'?'word':''}} {{item==='+'||item==='-'||item==='×'||item==='÷'||item==='='?'operator':''}}" data-key="{{item}}" bindtap="key" hover-class="pushed" aria-label="{{item==='del'?'退格':item==='again'?(editing?'清空':'再记'):item}}">
+          <image wx:if="{{item==='del'}}" class="key-delete" src="/assets/backspace.png"/>
+          <text wx:else>{{item==='again'?(editing?'清空':'再记'):item}}</text>
+        </view>
+        <view class="key finish" bindtap="done" hover-class="pushed">完成</view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+<view style="{{ui.content}}"><include src="../head.wxml"/>
+  <view class="content limits">
+    <view class="spread subhead">{{mt}}<view class="muted" wx:if="{{canCopy}}" bindtap="copyLast">沿用上月预算 ›</view></view>
+    <view class="card form-card"><view class="field bold">月总预算（元）<input type="digit" data-index="total" bindinput="change" maxlength="11" value="{{total}}" placeholder="输入金额"/></view></view>
+    <view class="spread subhead"><text>分类预算</text><text class="muted">可选</text></view>
+    <view class="card form-card">
+      <view class="field" wx:for="{{items}}" wx:key="id">
+        <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view><text>{{item.name}}</text>
+        <input type="digit" value="{{item.value}}" data-index="{{index}}" maxlength="11" bindinput="change" placeholder="不限"/>
+      </view>
+    </view>
+    <view class="quiet-action danger" wx:if="{{active}}" bindtap="remove">移除本月预算</view>
+  </view>
+  <view class="action-footer spread" style="padding-bottom:{{ui.safe+10}}px">
+    <text class="{{valid?'':'danger'}}">{{note}}</text><view class="mini-action" bindtap="save">保存预算</view>
+  </view>
+</view>

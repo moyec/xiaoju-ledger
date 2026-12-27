@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xiaoju.ledger.book.DetailMapper">
+    <!-- 分批提交有变化的行。只通过 (account_id, 业务编号) 命中已有数据。 -->
+    <insert id="putCategories">
+        INSERT INTO xj_category (account_id, category_id, name, icon, kind, enabled, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{accountId}, #{r.item.id}, #{r.item.name}, #{r.item.icon}, #{r.item.kind},
+             #{r.item.enabled}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            name = incoming.name, icon = incoming.icon, kind = incoming.kind,
+            enabled = incoming.enabled, sort_order = incoming.sort_order
+    </insert>
+
+    <insert id="putWallets">
+        INSERT INTO xj_wallet (account_id, wallet_id, name, icon, enabled, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{accountId}, #{r.item.id}, #{r.item.name}, #{r.item.icon,jdbcType=VARCHAR}, #{r.item.enabled}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            name = incoming.name, icon = incoming.icon, enabled = incoming.enabled, sort_order = incoming.sort_order
+    </insert>
+
+    <insert id="putRecords">
+        INSERT INTO xj_record (account_id, record_id, record_date, record_time, kind,
+                               category_id, wallet_id, amount_fen, note, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{accountId}, #{r.item.id}, #{r.item.date}, CONCAT(#{r.item.time}, ':00'),
+             #{r.item.kind}, #{r.item.cat}, #{r.item.method}, #{r.item.value},
+             #{r.item.note}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            record_date = incoming.record_date, record_time = incoming.record_time, kind = incoming.kind,
+            category_id = incoming.category_id, wallet_id = incoming.wallet_id, amount_fen = incoming.amount_fen,
+            note = incoming.note, sort_order = incoming.sort_order
+    </insert>
+
+    <insert id="insertMonths">
+        INSERT INTO xj_budget (account_id, budget_month, total_fen) VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{accountId}, #{r.month}, #{r.total})
+        </foreach>
+    </insert>
+    <insert id="insertParts">
+        INSERT INTO xj_budget_part (account_id, budget_month, category_id, amount_fen) VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{accountId}, #{r.month}, #{r.category}, #{r.amount})
+        </foreach>
+    </insert>
+
+    <sql id="idList">
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </sql>
+    <delete id="removeRecords">
+        DELETE FROM xj_record WHERE account_id = #{accountId} AND record_id IN <include refid="idList"/>
+    </delete>
+    <delete id="removeMonths">
+        DELETE FROM xj_budget WHERE account_id = #{accountId} AND budget_month IN <include refid="idList"/>
+    </delete>
+    <delete id="removeCategories">
+        DELETE FROM xj_category WHERE account_id = #{accountId} AND category_id IN <include refid="idList"/>
+    </delete>
+    <delete id="removeWallets">
+        DELETE FROM xj_wallet WHERE account_id = #{accountId} AND wallet_id IN <include refid="idList"/>
+    </delete>
+</mapper>

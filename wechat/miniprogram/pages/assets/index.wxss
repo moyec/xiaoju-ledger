@@ -1,0 +1,21 @@
+.asset-cover {border-radius:33rpx;padding:18rpx 32rpx 33rpx;background:linear-gradient(135deg,#ffe49a,#ffd066);margin-top:15rpx;color:#4d3017;font-size:26rpx;}
+.asset-cover image {width:205rpx;height:177rpx;}
+.asset-net {font-size:52rpx;font-weight:720;word-break:break-all;line-height:1.32;margin-top:9rpx;}
+.asset-totals {border-top:1rpx solid #fff6d8aa;padding-top:23rpx;}
+.asset-totals view {max-width:48%;word-break:break-all;}
+.asset-totals text {font-size:30rpx;font-weight:650;}
+.move-actions {padding:26rpx 0;}
+.move-actions view {flex:1;text-align:center;font-weight:600;font-size:28rpx;}
+.move-actions view+view {border-left:2rpx solid #f0ebe7;}
+.asset-link {color:#88500f;font-size:27rpx;font-weight:600;}
+.wallet-item {min-height:122rpx;}
+.wallet-item .round-icon {background:#fff5d9;padding:8rpx;}
+.wallet-amount {font-size:32rpx;font-weight:600;padding-left:16rpx;max-width:52%;word-break:break-all;}
+.wallet-balance {padding:30rpx;background:#ffefce;}
+.form-card picker {border-bottom:1rpx solid #f1ece6;}
+.asset-remove {background:#fff;border:1rpx solid #f3ded7;text-align:center;font-size:30rpx;font-weight:550;border-radius:26rpx;margin:25rpx 0;padding:23rpx 12rpx;}
+.asset-toggle {width:82rpx;padding:4rpx;border-radius:25rpx;background:#dbd6d1;margin-left:15rpx;}
+.asset-toggle view {height:37rpx;width:37rpx;border-radius:50%;background:white;box-shadow:0 2rpx 4rpx #744b221f;}
+.asset-toggle.on {background:#ffbf35;}
+.asset-toggle.on view {margin-left:auto;}
+.asset-help {font-size:25rpx;}

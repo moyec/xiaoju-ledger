@@ -1,0 +1,41 @@
+<view style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="hint" wx:if="{{hint}}">{{hint}}</view>
+    <block wx:else>
+      <view class="card bin-head row">
+        <view class="grow">
+          <view class="section-title">可恢复 {{rows.length}} 笔</view>
+          <view wx:if="{{demo}}" class="bin-copy">这是示例账本。仅显示示例删除记录，退出示例后自动清空。</view>
+          <view wx:else class="bin-copy">只保存在本机，最多 {{retention.days}} 天、{{retention.max}} 笔。清理微信存储前请先恢复需要的账单。</view>
+        </view>
+        <image class="bin-art" src="/assets/diary.png" mode="aspectFit"/>
+      </view>
+      <view wx:if="{{!rows.length}}" class="empty">
+        <image class="empty-art" src="/assets/receipt.png" mode="aspectFit"/>
+        <view class="bold">暂无删除记录</view>
+        <view class="muted">在这台设备删除的账单会出现在这里</view>
+      </view>
+      <block wx:else>
+        <view class="spread bin-tools"><text class="muted">按删除时间排序</text><view class="danger" bindtap="forget">清空</view></view>
+        <view class="card bin-list">
+          <view class="bin-item" wx:for="{{rows}}" wx:key="id">
+            <view class="row">
+              <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+              <view class="grow">
+                <view class="bold ellipsis">{{item.title}}</view>
+                <view class="bin-date">{{item.when}}</view>
+              </view>
+              <text class="bin-value {{item.income?'green':''}}">{{item.value}}</text>
+            </view>
+            <view class="row bin-actions">
+              <text class="muted grow">{{demo?'示例账单':item.left}}</text>
+              <view class="discard" bindtap="forget" data-id="{{item.id}}">移除</view>
+              <view class="recover" bindtap="restore" data-id="{{item.id}}" hover-class="pressed">恢复</view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+</view>

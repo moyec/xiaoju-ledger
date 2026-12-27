@@ -1,0 +1,45 @@
+<view class="screen help-screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="help-cover row">
+      <view class="grow">
+        <view class="help-heading">{{demo?'正在使用示例账本':'第一次记账？'}}</view>
+        <view class="help-subtitle">{{demo?'退出后，示例改动不会保留。':'用示例练习，不影响你的账本。'}}</view>
+        <view class="help-demo row" bindtap="demo" hover-class="pressed" aria-role="button">
+          {{demo?'退出示例账本':'体验示例账本'}}<view class="chev"></view>
+        </view>
+      </view>
+      <image class="help-cat" src="/assets/diary.png" mode="aspectFit" aria-hidden="true"/>
+    </view>
+
+    <view class="help-bar spread">
+      <view class="section-title">常见问题</view>
+      <view class="help-all" bindtap="toggle" hover-class="pressed" aria-role="button">{{allExpanded?'全部收起':'全部展开'}}</view>
+    </view>
+    <view class="card help-list">
+      <view id="help-{{item.id}}" class="help-item {{item.expanded?'help-open':''}}" wx:for="{{questions}}" wx:key="id">
+        <view class="help-question row" bindtap="toggle" data-id="{{item.id}}" hover-class="pressed"
+              aria-role="button" aria-label="{{item.title}}{{item.expanded?'已展开，点按收起':'点按展开'}}">
+          <image class="help-icon" src="/assets/{{item.icon}}.png" mode="aspectFit" aria-hidden="true"/>
+          <view class="grow">{{item.title}}</view>
+          <view class="chev help-arrow"></view>
+        </view>
+        <view class="help-answer" wx:if="{{item.expanded}}">
+          <view wx:if="{{item.intro}}" class="help-intro">{{item.intro}}</view>
+          <view class="help-step" wx:for="{{item.steps}}" wx:for-item="step" wx:key="*this">
+            <view class="help-number">{{index + 1}}</view>
+            <view class="grow">{{step}}</view>
+          </view>
+          <view wx:if="{{item.tip}}" class="help-tip">{{item.tip}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!demo}}" class="help-footer row">
+      <text>没有找到答案？</text>
+      <view class="help-feedback row" bindtap="navigate" data-page="feedback" hover-class="pressed" aria-role="link">
+        意见反馈<view class="chev"></view>
+      </view>
+    </view>
+  </view>
+</view>

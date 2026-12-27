@@ -1,0 +1,52 @@
+<view class="screen skin-{{pet.theme}}" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="kitten-cover">
+      <view class="kitten-message">{{pet.message}}</view>
+      <view class="kitten-model">
+        <image wx:if="{{!hdReady && pet.art}}" src="/assets/{{pet.art}}.png" mode="aspectFit"/>
+        <image wx:if="{{hdSrc}}" src="{{hdSrc}}" webp="{{true}}" data-src="{{hdSrc}}" mode="aspectFit"
+          class="{{hdReady?'':'hd-loading'}}" bindload="imageLoaded" binderror="imageFailed"/>
+      </view>
+      <view class="row kitten-numbers">
+        <view class="grow"><text>{{pet.streak}}</text>连续记账</view>
+        <view class="grow"><text>{{pet.days}}</text>累计天数</view>
+        <view class="grow"><text>{{pet.best}}</text>最长连续</view>
+      </view>
+    </view>
+    <view class="subhead spread">小橘的衣橱<text class="muted">点选后应用到首页</text></view>
+    <view class="closet">
+      <view class="outfit {{pet.outfit===item.id?'wearing':''}}" wx:for="{{pet.closet}}" wx:key="id" data-key="outfit" data-id="{{item.id}}" bindtap="choose">
+        <image class="outfit-art" src="/assets/{{item.art}}.png" mode="aspectFit"/>
+        <view class="bold">{{item.name}}</view><view class="muted">{{pet.outfit===item.id?'使用中':item.unlocked?'已解锁':item.hint}}</view>
+      </view>
+    </view>
+    <view class="subhead">主题颜色</view>
+    <view class="card row theme-list">
+      <view wx:for="{{pet.themes}}" wx:key="id" class="grow theme-option" data-key="theme" data-id="{{item.id}}" bindtap="choose">
+        <view class="theme-sample" style="background:{{item.color}}">{{pet.theme===item.id?'✓':''}}</view>{{item.name}}
+      </view>
+    </view>
+    <view class="subhead">记账成就</view>
+    <view class="card badge-list">
+      <view wx:for="{{pet.badges}}" wx:key="name" class="badge {{item.earned?'':'pending'}}">
+        <image src="/assets/{{item.art}}.png" mode="aspectFit"/>{{item.name}}
+      </view>
+    </view>
+    <view class="subhead spread">储蓄目标<view class="muted" bindtap="editGoal">{{hasGoal?'修改':'设置'}} ›</view></view>
+    <view class="card goal-card">
+      <view wx:if="{{editing}}">
+        <view class="field">目标（元）<input type="digit" bindinput="input" value="{{draft}}" maxlength="11" placeholder="请输入金额"/></view>
+        <view class="primary" bindtap="goal">保存目标</view>
+        <view class="spread"><view class="quiet-action" data-action="cancel" bindtap="goal">取消</view><view class="quiet-action danger" wx:if="{{hasGoal}}" data-action="clear" bindtap="goal">移除目标</view></view>
+      </view>
+      <block wx:elif="{{hasGoal}}">
+        <view class="spread"><text class="bold">¥ {{pet.saved}} / {{pet.goal}}</text><text>{{pet.fill}}%</text></view>
+        <view class="goal-base"><view style="width:{{pet.fill}}%"></view></view>
+        <view class="muted">按本账本当前净资产计算，负数时进度为零。</view>
+      </block>
+      <view wx:else bindtap="editGoal" class="muted">为自己设一个小目标，跟小橘一起攒钱 ›</view>
+    </view>
+    <view class="copy">连续记账 7 天领小鱼，连续 30 天领樱花手账。奖励和主题保存在本机，会员可提前使用全部装扮。</view>
+  </view>
+</view>

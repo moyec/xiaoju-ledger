@@ -1,0 +1,25 @@
+<view class="screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="reminder-hero row">
+      <view class="grow"><view class="reminder-time">{{time}}</view><view>别忘了今天的小账单</view></view>
+      <image src="/assets/sleep.png" mode="aspectFit"/>
+    </view>
+    <view class="card form-card">
+      <picker mode="time" value="{{time}}" bindchange="change"><view class="field">提醒时间<view class="row">{{time}}<view class="chev"></view></view></view></picker>
+      <view class="field" bindtap="toggle"><text>每天在首页提醒</text><view role="switch" aria-checked="{{local}}" class="local-flag {{local?'on':''}}">{{local?'已开':'已关'}}</view></view>
+    </view>
+    <view class="copy">到点后打开小程序，如果今天还没有记账，首页会提示你。{{demo?'示例设置仅在本次体验生效。':'只在本机生效。'}}</view>
+    <view class="primary" bindtap="save">保存首页提醒</view>
+    <view class="subhead">微信订阅提醒</view>
+    <view class="card reminder-wx">
+      <view class="row"><image src="/assets/bell.png" mode="aspectFit" class="ico"/><view class="bold">{{demo?'示例账本不发送通知':busy?'请稍候…':problem||note||'连接微信后查看'}}</view></view>
+      <block wx:if="{{!demo}}">
+        <view class="copy">选择北京时间，每次同意订阅后仅提醒一次。服务端会加密保存用于投递的微信身份。</view>
+        <view class="secondary" wx:if="{{!known && !busy}}" bindtap="connect">查看可用状态</view>
+        <view class="secondary" wx:elif="{{remote.state==='WAITING'}}" bindtap="cancel">取消本次提醒</view>
+        <view class="secondary" wx:elif="{{remote.templateId && remote.state!=='SENDING'}}" bindtap="subscribe">订阅下一次 {{time}} 提醒</view>
+      </block>
+    </view>
+  </view>
+</view>

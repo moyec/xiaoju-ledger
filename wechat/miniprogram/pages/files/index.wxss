@@ -1,0 +1,17 @@
+.restore {
+  width: 100%;
+  height: 225rpx;
+  padding: 19rpx;
+  font-size: 25rpx;
+  word-break: break-all;
+}
+.month {
+  padding: 18rpx 0 0;
+}
+.restore-point { padding: 25rpx 28rpx 18rpx; background: linear-gradient(115deg, #fff0c9, #fff8e9); }
+.point-art { width: 84rpx; height: 84rpx; margin-right: 18rpx; }
+.restore-point .muted { margin-top: 6rpx; color: #765f45; }
+.point-tip { font-size: 25rpx; line-height: 1.55; color: #765f45; margin: 16rpx 0; }
+.point-actions { font-size: 27rpx; }
+.point-clear { color: #795e3d; padding: 20rpx 12rpx; }
+.point-use { font-weight: 600; padding: 16rpx 32rpx; background: #ffcf56; border-radius: 40rpx; }

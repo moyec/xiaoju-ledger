@@ -1,0 +1,30 @@
+<include src="../identity.wxml"/>
+<view class="card metrics">
+  <view bindtap="calendar"><text>{{days}}</text>本月记账天数</view>
+  <view bindtap="search"><text>{{count}}</text>本月笔数</view>
+  <view data-id="chart" bindtap="switchTab"><text>{{categoryCount}}</text>支出分类数</view>
+</view>
+<view class="member-strip row {{vip?'member-active':''}}" bindtap="vipCenter" hover-class="pressed" aria-role="button">
+  <view wx:if="{{vip}}" class="foil" aria-hidden="true">
+    <view wx:for="{{['upper','lower']}}" wx:key="*this" class="foil-band foil-{{item}}">
+      <image src="/assets/vip-wave.svg"/>
+      <image class="foil-glow" src="/assets/vip-wave.svg"/>
+    </view>
+  </view>
+  <image class="member-cat" src="/assets/crown.png" mode="aspectFit"/>
+  <view class="member-copy grow">
+    <view class="member-title">小橘会员</view>
+    <view class="member-note">{{demo?'示例账本 · 体验会员功能':vip?'有效期至 '+vipUntil:vipPaused?'会员已暂停':'多账本 · 家庭共享 · 年度报告'}}</view>
+  </view>
+  <view class="member-entry row">{{vip?'我的权益':'了解权益'}}<view class="chev"></view></view>
+</view>
+<view wx:for="{{menus}}" wx:for-item="menu" wx:key="id" class="card menu-card">
+  <view wx:for="{{menu.items}}" wx:key="icon" class="menu-item row" bindtap="menu" data-key="{{item.icon}}" hover-class="pressed">
+    <image class="menu-icon" mode="aspectFit" src="/assets/{{item.art}}.png"/><text class="grow">{{item.label}}</text>
+    <view wx:if="{{item.icon==='receipt' && feedbackUnread}}" class="reply-dot menu-reply-dot" aria-label="有新回复"></view>
+    <text wx:if="{{item.icon==='book'}}" class="menu-sync">{{syncLabel}}</text>
+    <view wx:if="{{item.icon==='privacy'}}" class="toggle {{hide?'enabled':''}}" role="switch" aria-checked="{{hide}}"><view></view></view>
+    <view wx:else class="chev"></view>
+  </view>
+</view>
+<view class="quiet-action end-demo" bindtap="demo">{{demo?'退出示例账本':'体验示例账本'}}</view>

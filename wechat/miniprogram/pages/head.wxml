@@ -1,0 +1,4 @@
+<view class="topbar" style="{{ui.header}}"><view class="navline" style="height:{{ui.nav}}px">
+  <view class="back-hit" bindtap="back" aria-label="返回"><image class="back" src="/assets/back.png"/></view>
+  <text class="nav-title">{{title}}</text>
+</view></view>

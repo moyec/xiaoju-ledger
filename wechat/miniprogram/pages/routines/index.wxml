@@ -1,0 +1,67 @@
+<view class="screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <block wx:if="{{!form}}">
+      <view class="segments routine-tabs">
+        <view class="{{!cycle?'chosen':''}}" bindtap="tab" data-key="templates">快捷模板</view>
+        <view class="{{cycle?'chosen':''}}" bindtap="tab" data-key="rules">周期记账</view>
+      </view>
+      <view class="row routine-hero">
+        <view class="grow"><view class="section-title">{{cycle?'房租、水电，不再漏记':'常用的一笔，点一下就好'}}</view>
+          <view class="routine-note">{{paid?'本账本可添加多个项目':'免费可用 '+free+' 个，会员不限数量'}}</view>
+        </view>
+        <image mode="aspectFit" src="/assets/{{cycle?'sleep':'diary'}}.png"/>
+      </view>
+      <view wx:if="{{!rows.length && !cycle}}" class="card suggestion">
+        <view class="bold">试试这些模板</view>
+        <view class="row">
+          <view class="preset row" data-id="food" bindtap="preset"><image src="/assets/food.png" mode="aspectFit"/>早餐 ¥8</view>
+          <view class="preset row" data-id="transit" bindtap="preset"><image src="/assets/transit.png" mode="aspectFit"/>地铁 ¥3</view>
+        </view>
+      </view>
+      <view wx:for="{{rows}}" wx:key="id" class="card routine-item">
+        <view class="row" bindtap="edit" data-index="{{index}}">
+          <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+          <view class="grow"><view class="bold ellipsis">{{item.name}}</view><view class="muted ellipsis">{{item.cat}} · {{item.wallet}}</view></view>
+          <view class="routine-value {{item.income?'green':''}}">{{item.value}}</view>
+        </view>
+        <view class="routine-meta" wx:if="{{cycle}}">{{item.period}} · {{item.paused?'已暂停':item.auto?'自动入账':'手动确认'}} · {{item.next}}</view>
+        <view class="row routine-actions">
+          <view class="danger" data-id="{{item.id}}" bindtap="remove">删除</view>
+          <view data-index="{{index}}" bindtap="edit">{{item.locked?'会员可用':'编辑'}}</view>
+          <block wx:if="{{!item.locked}}">
+            <view class="grow"></view>
+            <view wx:if="{{!cycle}}" class="pill" bindtap="record" data-id="{{item.id}}">记一笔</view>
+            <block wx:else>
+              <view bindtap="pause" data-id="{{item.id}}">{{item.paused?'恢复':'暂停'}}</view>
+              <block wx:if="{{item.due}}">
+                <view bindtap="decide" data-id="{{item.id}}" data-date="{{item.next}}" data-action="skip">跳过</view>
+                <view class="pill" bindtap="decide" data-id="{{item.id}}" data-date="{{item.next}}">确认入账</view>
+              </block>
+            </block>
+          </block>
+        </view>
+      </view>
+      <view class="primary" bindtap="add">＋ 新建{{cycle?'周期账单':'快捷模板'}}</view>
+      <view class="copy">{{cycle?'只生成账单，不发起真实扣款。月末遇到短月份会记在当月最后一天。暂停期间不补记。':'长按一笔历史账单，也能存为模板。在首页点模板可调整金额和日期。'}}</view>
+      <view wx:if="{{cycle}}" class="secondary" bindtap="navigate" data-page="reminder">设置记账提醒</view>
+    </block>
+    <block wx:else>
+      <view class="segments routine-tabs"><view data-kind="out" class="{{form.kind==='out'?'chosen':''}}" bindtap="setKind">支出</view><view data-kind="in" class="{{form.kind==='in'?'chosen':''}}" bindtap="setKind">收入</view></view>
+      <view class="card form-card">
+        <view class="field">名称<input data-field="title" value="{{form.title}}" bindinput="input" maxlength="16" placeholder="{{cycle?'例如 房租':'例如 早餐'}}"/></view>
+        <view class="field">金额（元）<input data-field="amount" value="{{form.amount}}" type="digit" bindinput="input" maxlength="11" placeholder="0.00"/></view>
+        <picker range="{{cats}}" range-key="name" data-field="cat" value="{{form.cat}}" bindchange="input"><view class="field">分类<view class="row">{{cats[form.cat].name}}<view class="chev"></view></view></view></picker>
+        <picker range="{{wallets}}" range-key="name" data-field="method" value="{{form.method}}" bindchange="input"><view class="field">支付方式<view class="row"><image class="ico" src="/assets/pay-{{wallets[form.method].icon}}.png" mode="aspectFit"/>{{wallets[form.method].name}}<view class="chev"></view></view></view></picker>
+        <view class="field">备注<input data-field="note" value="{{form.note}}" bindinput="input" maxlength="80" placeholder="留空时使用名称"/></view>
+      </view>
+      <view wx:if="{{cycle}}" class="card form-card">
+        <picker range="{{labels}}" data-field="period" value="{{form.period}}" bindchange="input"><view class="field">重复周期<view class="row">{{labels[form.period]}}<view class="chev"></view></view></view></picker>
+        <picker mode="date" data-field="start" value="{{form.start}}" start="1900-01-01" end="2199-12-31" bindchange="input"><view class="field">首期日期<view class="row">{{form.start}}<view class="chev"></view></view></view></picker>
+        <view bindtap="mode" class="field">入账方式<view class="row">{{form.auto?'自动入账':'手动确认'}}<view class="chev"></view></view></view>
+      </view>
+      <view class="primary" bindtap="save">保存{{cycle?'周期账单':'模板'}}</view>
+      <view class="copy" wx:if="{{cycle}}">{{form.auto?'未开启云同步时，会在下次打开小程序时补记。开启同步后按北京时间自动入账。':'每期到期后，在首页提醒你确认或跳过。'}}</view>
+    </block>
+  </view>
+</view>

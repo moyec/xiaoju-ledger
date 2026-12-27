@@ -1,0 +1,27 @@
+<view wx:if="{{r}}" class="screen detail {{ui.compact?'compact':''}}" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="ticket">
+    <image class="paw" src="/assets/paw.png"/>
+    <view class="receipt-top">
+      <view class="round-icon i-{{r.icon}}"><image mode="aspectFit" src="/assets/{{r.icon}}.png"/></view>
+      <view class="bill-title ellipsis">{{r.title}}</view>
+      <view class="bill-value {{r.kind==='in'?'green':''}} {{r.value.length>11?'small':''}}">{{r.value}}</view>
+    </view>
+    <view class="perforation"></view>
+    <view class="bill-meta">
+      <view class="field"><text>类型</text>{{r.kind==='out'?'支出':'收入'}}</view>
+      <view wx:if="{{returned}}" class="field" bindtap="refund"><text>原支出 {{gross}}</text><view class="row">已退 {{returned}}<view class="chev"></view></view></view>
+      <view class="field"><text>分类</text>{{r.category}}</view>
+      <view class="field"><text>时间</text>{{when}}</view>
+      <view class="field"><text>支付方式</text><view class="row"><image class="ico" src="/assets/pay-{{r.paymentIcon}}.png" mode="aspectFit"/>{{r.payment}}</view></view>
+      <view class="field"><text>备注</text><view class="bill-note">{{note||'—'}}</view></view>
+    </view>
+    <image class="receipt-art" mode="aspectFit" src="/assets/receipt.png"/>
+  </view>
+  <view class="primary" bindtap="edit" hover-class="pressed"><image class="ico" src="/assets/pencil.png"/>编辑账单</view>
+  <view class="row detail-more">
+    <view wx:if="{{r.kind==='out'}}" class="secondary grow" bindtap="refund">{{returned?'退款记录':'记录退款'}}</view>
+    <view class="secondary grow" bindtap="repeat">再记一笔</view>
+  </view>
+  <view class="remove danger row" bindtap="remove"><image class="ico" src="/assets/erase.png"/>删除账单</view>
+</view>

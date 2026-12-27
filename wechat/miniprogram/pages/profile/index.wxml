@@ -1,0 +1,30 @@
+<view class="screen profile-editor" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <include src="../identity.wxml"/>
+    <view wx:if="{{error && !conflict}}" class="hint spread" bindtap="reload"><view class="grow">{{error}}</view><text class="retry">重试</text></view>
+    <view wx:if="{{conflict}}" class="hint spread" bindtap="resolve"><view class="grow">{{error || '其他设备已更新个人信息'}}</view><text class="retry">核对修改 ›</text></view>
+    <view class="card nickname-row row">
+      <view class="bold">昵称</view>
+      <input class="nickname-input grow" value="{{nickname}}" focus="{{focusNickname}}" bindblur="blurNickname" bindinput="input" maxlength="12" placeholder="输入昵称" disabled="{{busy}}" confirm-type="done" aria-label="昵称"/>
+      <text class="counter">{{nickname.length}}/12</text>
+    </view>
+    <view class="card avatar-card">
+      <view class="spread"><view class="bold">选择头像</view><view class="muted">小橘系列</view></view>
+      <view class="avatar-choices">
+        <view wx:for="{{avatars}}" wx:key="id" data-id="{{item.id}}" class="avatar-choice {{avatar===item.id?'picked':''}}" bindtap="choose" hover-class="pressed" role="radio" aria-checked="{{avatar===item.id}}" aria-label="{{item.name}}">
+          <view class="choice-art">
+            <image src="/assets/{{item.id}}.png" mode="aspectFit"/>
+            <view wx:if="{{avatar===item.id}}" class="selected-mark" aria-hidden="true"><view class="selection-check"></view></view>
+          </view>
+          <view>{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="profile-note">{{demo?'示例资料仅供体验，退出示例账本后清除。':linked?'昵称和头像会同步到同一微信账号的其他设备。':'未连接微信时，昵称和头像仅保存在本机。'}}</view>
+    <view wx:if="{{hasLocal}}" class="use-local" bindtap="useLocal">使用之前保存在本机的昵称和头像</view>
+    <view wx:if="{{conflict}}" class="primary" bindtap="resolve">核对最新资料</view>
+    <view wx:elif="{{error}}" class="primary" bindtap="reload">重新读取个人信息</view>
+    <view wx:else class="primary save-profile {{busy?'waiting':''}}" aria-disabled="{{busy}}" bindtap="save" hover-class="pressed">{{busy?'请稍候…':'保存修改'}}</view>
+  </view>
+</view>

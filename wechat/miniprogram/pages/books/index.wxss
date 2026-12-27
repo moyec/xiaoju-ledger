@@ -1,0 +1,27 @@
+.books-hero {background:linear-gradient(120deg,#fff0ca,#ffdf88);border-radius:32rpx;margin-top:17rpx;padding:19rpx 28rpx 19rpx 36rpx;}
+.books-hero image {width:204rpx;height:180rpx;}
+.book-name {font-size:44rpx;font-weight:700;color:#4a2f12;margin:10rpx 0;}
+.book-label {font-size:25rpx;color:#764d21;}
+.book-row {min-height:130rpx;}
+.book-link {color:#89520f;font-size:27rpx;font-weight:600;padding:9rpx 0;}
+.in-use {background:#ffedbd;font-size:24rpx;border-radius:28rpx;padding:8rpx 17rpx;color:#64431c;margin-left:18rpx;}
+.book-types {margin-top:28rpx;}
+.book-types view {padding:19rpx;}
+.invite {word-break:break-all;padding:30rpx 0;text-align:center;}
+
+.book-tools, .book-delete {margin-top:22rpx;}
+.book-tools .book-link {padding:0;font-size:inherit;}
+.trash-intro {
+  background:linear-gradient(120deg,#fff3d9,#ffe7a8);
+  border-radius:30rpx;margin:18rpx 0 30rpx;padding:30rpx 26rpx;
+  font-size:32rpx;color:#513212;
+}
+.trash-intro image {width:110rpx;height:110rpx;margin:0 24rpx 0 2rpx;flex-shrink:0;}
+.trash-note {font-size:26rpx;line-height:1.55;margin-top:10rpx;color:#78532a;}
+.trash-row {padding:27rpx 0;}
+.trash-name {word-break:break-all;line-height:1.4;}
+.trash-kind {color:#865417;font-size:26rpx;margin:7rpx 0;}
+.trash-restore {
+  margin-left:18rpx;background:#ffecb3;padding:19rpx 32rpx;border-radius:40rpx;
+  color:#603b0d;font-weight:600;font-size:27rpx;flex-shrink:0;
+}

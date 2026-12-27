@@ -1,0 +1,5 @@
+<view class="spread search-pager">
+  <view class="{{resultPage===1?'inactive':''}}" data-step="-1" bindtap="turn">上一页</view>
+  <text>第 {{resultPage}} / {{resultPages}} 页</text>
+  <view class="{{resultPage===resultPages?'inactive':''}}" data-step="1" bindtap="turn">下一页</view>
+</view>

@@ -1,0 +1,81 @@
+@import "../identity.wxss";
+
+.profile-editor .content { margin: 0 20rpx; padding-top: 33rpx; }
+.profile-editor .card {
+  border-color: #efe7e1;
+  border-radius: 30rpx;
+  margin-top: 20rpx;
+  box-shadow: 0 5rpx 19rpx rgba(90,48,10,.045);
+}
+.profile-editor .bold { font-size: 33rpx; }
+.nickname-row { padding: 0 31rpx; height: 119rpx; }
+.nickname-input { text-align: right; margin: 0 22rpx; height: 94rpx; font-size: 32rpx; }
+.counter { font-size: 27rpx; color: #8b7768; }
+.avatar-card { padding: 33rpx 29rpx 30rpx; }
+.avatar-card .muted { font-size: 28rpx; color: #715d4c; }
+.avatar-choices {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -12rpx;
+}
+.avatar-choice {
+  width: 25%;
+  text-align: center;
+  color: #594536;
+  font-size: 27rpx;
+  padding-top: 33rpx;
+  line-height: 1.36;
+}
+.choice-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: 0 auto 10rpx;
+  width: 142rpx;
+  height: 142rpx;
+  border: 2rpx solid #f9e6d3;
+  border-radius: 50%;
+  background: #fff8ef;
+}
+.choice-art image { width: 89%; height: 88%; }
+.picked { color: #854411; font-weight: 650; }
+.picked .choice-art {
+  background: #ffedbf;
+  border: 4rpx solid #ffad16;
+  box-shadow: inset 0 0 0 4rpx #fff9ed, 0 0 0 6rpx #fff1d6;
+}
+.selected-mark {
+  position: absolute;
+  bottom: -4rpx;
+  right: -5rpx;
+  width: 54rpx;
+  height: 54rpx;
+  border: 3rpx solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ffda55,#ffc019);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.selection-check {
+  width: 14rpx;
+  height: 25rpx;
+  transform: translateY(-2rpx) rotate(37deg);
+  border-right: 5rpx solid #482000;
+  border-bottom: 5rpx solid #482000;
+}
+.profile-note { font-size: 27rpx; color: #786353; line-height: 1.58; margin: 27rpx 10rpx 0; }
+.profile-editor .primary {
+  margin-top: 38rpx;
+  min-height: 112rpx;
+  border-radius: 34rpx;
+  font-size: 39rpx;
+  font-weight: 650;
+  color: #351900;
+  background: linear-gradient(115deg,#ffda60,#ffc736);
+}
+.use-local, .retry { color: #8b4a0a; font-weight: 600; font-size: 26rpx; }
+.retry { margin-left: 18rpx; }
+.use-local { text-align: center; padding: 16rpx 0 0; }
+.waiting { opacity: .6; }

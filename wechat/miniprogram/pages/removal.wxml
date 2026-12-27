@@ -1,0 +1,20 @@
+<view class="impact">
+  <view class="impact-name bold">「{{original}}」仍在使用</view>
+  <view class="impact-info">关联 {{uses}}。选择{{payment?'接收账户':'替代分类'}}后，原账单和金额都会保留。</view>
+</view>
+<view class="subhead">选择{{payment?'接收账户':'替代分类'}}</view>
+<view class="copy" wx:if="{{payment}}">期初金额和相关流水会合并到所选账户，净资产保持不变。有直接转账的账户不能合并。信用还款只能转入信用账户。</view>
+<view class="copy" wx:else>仅列出同一收支类型中已启用的分类。每月的分类预算将合并，月总预算不变。</view>
+<view class="card form-card" wx:if="{{targets.length}}">
+  <view class="field" wx:for="{{targets}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseTarget">
+    <view class="round-icon {{payment?'method-picture':'i-'+item.icon}}"><image mode="aspectFit" src="/assets/{{payment?'pay-':''}}{{item.icon}}.png"/></view>
+    <view class="grow ellipsis">{{item.name}}</view>
+    <view class="radio-dot {{target===item.id?'checked':''}}">{{target===item.id?'✓':''}}</view>
+  </view>
+</view>
+<view class="hint" wx:else>暂无合适的{{payment?'接收账户':'替代分类'}}。请先添加或启用其他{{payment?'账户':'同类分类'}}，也可以保留原项并停用。</view>
+<view class="transfer-space"></view>
+<view class="transfer-actions row" style="padding-bottom:{{ui.safe+10}}px">
+  <view class="transfer-cancel" bindtap="back" hover-class="pressed">取消</view>
+  <view wx:if="{{targets.length}}" class="primary grow {{target?'':'inactive'}}" aria-disabled="{{!target}}" bindtap="confirmDelete" hover-class="pressed">迁移并删除</view>
+</view>

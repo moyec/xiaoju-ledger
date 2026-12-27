@@ -1,0 +1,77 @@
+.manage-tabs {
+  margin: 19rpx 0;
+}
+.manage-tabs view {
+  padding: 14rpx;
+}
+.field .new-name {
+  text-align: left;
+  padding: 0;
+}
+.field .mini-action {
+  margin: 0;
+  min-width: 130rpx;
+  font-size: 28rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 20rpx;
+}
+.icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 0;
+}
+.icon-choice {
+  width: 14.2857%;
+  display: flex;
+  justify-content: center;
+  padding: 11rpx 0;
+}
+.picked {
+  box-shadow: 0 0 0 4rpx #ffbd12;
+}
+.icon-choice .round-icon {
+  width: 70rpx;
+  height: 70rpx;
+}
+.default {
+  font-size: 21rpx;
+  color: #94550c;
+  background: #fff1cc;
+  padding: 3rpx 9rpx;
+  margin-left: 8rpx;
+  border-radius: 8rpx;
+}
+.move {
+  font-size: 35rpx;
+  padding: 16rpx 11rpx;
+}
+.move.off {
+  opacity: 0.2;
+}
+.change {
+  padding: 16rpx 0 16rpx 16rpx;
+  font-size: 27rpx;
+  color: #826f62;
+}
+.change.resume {
+  color: #358c68;
+}
+
+.editor .round-icon, .manage-list .round-icon, .method-picture {
+  width: 66rpx;
+  height: 66rpx;
+  margin-right: 16rpx;
+}
+.editor .new-name {height: 99rpx;margin-right: 12rpx;}
+.manage-name {min-height: 100rpx;}
+.manage-caption {margin: 35rpx 6rpx 0;}
+.manage-caption .bold {font-size: 32rpx;}
+.manage-caption .muted {font-size: 24rpx;}
+.edit-link {padding: 18rpx 8rpx 18rpx 16rpx;font-weight: 550;font-size: 27rpx;color: #905115;}
+.manage-help {font-size: 25rpx;}
+.pref-card .field { border: 0; min-height: 89rpx; }
+.pref-card .chev { margin-left: 15rpx; }
+.pref-value { font-size: 28rpx; max-width: 345rpx; color: #965310; }
+.pref-tip { font-size: 24rpx; line-height: 1.5; color: #867365; padding-bottom: 21rpx; }
+.pin-choice { color: #995110; }
+.pin-choice .muted { font-size: 25rpx; }

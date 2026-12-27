@@ -1,0 +1,125 @@
+<view style="{{ui.content}}" class="screen">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view wx:if="{{problem}}" class="hint" bindtap="retry">{{problem}} · 重新加载</view>
+    <block wx:if="{{mode==='list'}}">
+      <view class="books-hero row">
+        <view class="grow"><view class="muted">当前账本</view><view class="book-name ellipsis">{{active}}</view>
+          <view class="book-label">{{demo?'示例数据不会上传':sync||'本地账本'}}</view>
+        </view>
+        <image src="/assets/diary.png" mode="aspectFit"/>
+      </view>
+      <view class="copy" wx:if="{{demo}}">示例账本与真实数据隔离。请退出示例后连接微信，新建或加入家庭账本。</view>
+      <block wx:elif="{{!logged}}">
+        <view class="subhead">让每本账各有归属</view>
+        <view class="copy">旅行、日常和家庭支出各自统计。会员可创建附加账本，收到邀请的家人可免费加入。连接账号不会自动上传本机账单。</view>
+        <view class="primary" bindtap="login">连接微信，查看账本</view>
+      </block>
+      <block wx:else>
+        <view wx:if="{{revoked || problem}}" class="secondary" bindtap="local">返回日常账本</view>
+        <view class="spread subhead">切换账本<view class="book-link" bindtap="edit" data-mode="create">＋ 新建账本</view></view>
+        <view class="card form-card">
+          <view wx:for="{{rows}}" wx:key="id" class="field book-row" data-id="{{item.id}}" bindtap="choose">
+            <view class="round-icon"><image mode="aspectFit" src="/assets/{{item.kind==='family'?'home':'book'}}.png"/></view>
+            <view class="grow"><view class="bold ellipsis">{{item.title}}</view><view class="muted">{{item.label}}{{!item.writable?' · 只读':!item.owner?' · 成员':''}}</view></view>
+            <text class="in-use" wx:if="{{item.active}}">使用中</text><view wx:else class="chev"></view>
+          </view>
+        </view>
+        <view class="card form-card book-tools">
+          <view class="field book-link" bindtap="edit" data-mode="join">使用邀请码加入家庭账本<view class="chev"></view></view>
+          <view class="field" bindtap="trash">账本回收站<view class="row muted">保留 30 天<view class="chev"></view></view></view>
+        </view>
+        <block wx:if="{{selected.id}}">
+          <view class="subhead">当前账本管理</view>
+          <view class="card form-card">
+            <view wx:if="{{selected.owner && selected.writable}}" class="field" bindtap="edit" data-mode="rename">修改账本名称<view class="chev"></view></view>
+            <view class="field" bindtap="navigate" data-page="sync">云端同步<view class="row muted">{{sync}}<view class="chev"></view></view></view>
+            <view wx:if="{{selected.owner}}" class="field" bindtap="versions">历史版本<view class="row muted">最近 5 份<view class="chev"></view></view></view>
+            <view class="field" bindtap="navigate" data-page="files">备份与恢复<view class="chev"></view></view>
+          </view>
+          <view wx:if="{{selected.owner && (selected.kind==='private' || selected.kind==='family')}}" class="card form-card book-delete">
+            <view class="field" bindtap="deleteBook" hover-class="pressed">
+              <text class="danger">{{selected.kind==='family'?'删除家庭账本':'删除个人账本'}}</text>
+              <view class="row muted">移入回收站<view class="chev"></view></view>
+            </view>
+          </view>
+          <block wx:if="{{selected.kind==='family'}}">
+            <view class="subhead">家庭成员</view>
+            <view class="copy">家庭账本内的收支、账户、备注和设置由成员共同查看和编辑。成员退出后不再同步新内容。</view>
+            <block wx:if="{{selected.owner}}">
+              <view class="card form-card">
+                <view class="field" wx:for="{{members}}" wx:key="accountId">{{item.alias}}<view data-id="{{item.accountId}}" bindtap="remove" class="danger">移除</view></view>
+                <view wx:if="{{!members.length}}" class="field muted">还没有成员加入</view>
+                <view wx:if="{{selected.writable}}" class="field book-link" bindtap="invite">生成邀请码<view class="chev"></view></view>
+                <view wx:if="{{invitation}}" class="invite">
+                  <text user-select selectable>{{invitation}}</text>
+                  <view class="muted">24 小时内可用一次</view><view class="secondary" bindtap="copy">复制邀请码</view>
+                </view>
+                <view class="quiet-action danger" bindtap="cancel">撤销未使用的邀请码</view>
+              </view>
+            </block>
+            <view wx:else class="secondary danger" bindtap="remove">退出共享账本</view>
+          </block>
+        </block>
+        <view wx:if="{{extra}}" class="copy">每次重新启动默认打开日常账本。附加账本在切换时核对权限，会员到期后仍可查看和导出。</view>
+      </block>
+    </block>
+    <block wx:elif="{{mode==='trash'}}">
+      <view class="trash-intro row">
+        <image src="/assets/folder.png" mode="aspectFit"/>
+        <view class="grow">
+          <view class="bold">删除后保留 30 天</view>
+          <view class="trash-note">只有创建者可以恢复。到期后，账本和历史版本将永久删除。</view>
+        </view>
+      </view>
+      <view wx:if="{{deleted.length}}">
+        <view class="subhead">可恢复的账本 · {{deleted.length}}</view>
+        <view class="card form-card">
+          <view class="field trash-row" wx:for="{{deleted}}" wx:key="id">
+            <view class="grow">
+              <view class="bold trash-name">{{item.title}}</view>
+              <view class="trash-kind">{{item.label}} · {{item.remaining}}</view>
+              <view class="muted">{{item.until}} 到期</view>
+            </view>
+            <view class="trash-restore" hover-class="pressed" data-id="{{item.id}}" bindtap="restoreBook">恢复</view>
+          </view>
+        </view>
+        <view wx:if="{{hasFamily}}" class="copy">家庭账本恢复后，原成员需使用新邀请码加入。</view>
+      </view>
+      <view wx:elif="{{!busy && !problem}}" class="empty">
+        <image class="empty-art" src="/assets/sleep.png" mode="aspectFit"/>
+        <view class="bold">回收站是空的</view>
+        <view class="muted trash-note">这里仅显示你删除的个人和家庭账本</view>
+      </view>
+    </block>
+    <block wx:elif="{{mode==='history'}}">
+      <view class="subhead ellipsis">{{active}}</view>
+      <view class="copy">整本替换前自动留存，有修改时每天最多自动保存一份。相同版本不重复保存，最多保留最近 5 份。</view>
+      <view class="primary" bindtap="capture">保存当前版本</view>
+      <view class="card form-card">
+        <view wx:if="{{!snapshots.length}}" class="empty">暂时没有云端快照</view>
+        <view class="field" wx:for="{{snapshots}}" wx:key="id">
+          <view><view class="bold">{{item.when}}</view><view class="muted">{{item.title}} · 第 {{item.revision}} 版</view></view>
+          <view class="book-link" bindtap="restore" data-index="{{index}}">恢复</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view wx:if="{{mode==='create'}}" class="segments book-types">
+        <view data-kind="private" bindtap="kind" class="{{kind==='private'?'chosen':''}}">个人账本</view>
+        <view data-kind="family" bindtap="kind" class="{{kind==='family'?'chosen':''}}">家庭共享</view>
+      </view>
+      <view class="card form-card" wx:if="{{mode==='join'}}">
+        <view class="field">邀请码<input value="{{form.token}}" data-field="token" maxlength="64" bindinput="input" placeholder="粘贴家人发来的邀请码"/></view>
+        <view class="field">昵称<input value="{{form.alias}}" data-field="alias" maxlength="12" bindinput="input" placeholder="显示给账本创建者"/></view>
+      </view>
+      <view wx:else class="card form-card">
+        <view class="field">账本名称<input value="{{form.title}}" data-field="title" maxlength="16" bindinput="input" placeholder="输入 1 到 16 个字"/></view>
+      </view>
+      <view wx:if="{{mode==='create'}}" class="copy">{{kind==='family'?'从一个空账本开始。持邀请码的家人可以查看和编辑此账本。':'新账本与日常账本相互独立。'}}新账本开启云同步。</view>
+      <view wx:if="{{mode==='join'}}" class="copy">加入后，你记到这个家庭账本的内容将对全体成员可见，日常账本不受影响。</view>
+      <view class="primary" bindtap="save">{{mode==='join'?'确认加入':mode==='rename'?'保存名称':'创建并切换'}}</view>
+    </block>
+    <view class="copy" wx:if="{{busy}}">正在处理…</view>
+  </view>
+</view>

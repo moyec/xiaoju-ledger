@@ -1,0 +1,33 @@
+<view class="conversation" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="thread-summary row" wx:if="{{item}}">
+    <view class="grow">
+      <view class="bold ellipsis">{{item.topic}}</view>
+      <view class="summary-sub">{{item.label}}　·　#{{item.id}}</view>
+    </view>
+    <view class="state {{item.state!=='PENDING'?'done':''}}" bindtap="refresh">{{item.status}}</view>
+  </view>
+  <view wx:if="{{problem}}" class="hint" bindtap="refresh">{{problem}} · 刷新</view>
+  <view wx:if="{{!item && loading}}" class="hint">正在读取会话…</view>
+  <scroll-view wx:if="{{item}}" class="chat" scroll-y enhanced scroll-into-view="{{anchor}}" bindscroll="scroll">
+    <view class="history-link" wx:if="{{before}}" bindtap="older">{{loading?'加载中…':'查看更早的消息'}}</view>
+    <view wx:for="{{rows}}" wx:key="id" id="line-{{item.id}}" class="line">
+      <view class="chat-time" wx:if="{{item.time}}">{{item.time}}</view>
+      <view class="bubble-row {{item.me?'mine':''}}">
+        <view class="bubble-avatar {{item.agent?'agent':''}}">
+          <image wx:if="{{item.agent}}" mode="aspectFit" src="/assets/logo.png"/>
+          <view wx:else class="mandarin"><view class="leaf"></view><view class="glint"></view><view class="pips"></view></view>
+        </view>
+        <text class="bubble {{item.content.length>40?'long':''}}" user-select>{{item.content}}</text>
+      </view>
+    </view>
+    <view wx:if="{{item.state==='RESOLVED'}}" class="resolved-text">问题已解决，还有疑问可以继续追问</view>
+    <view id="end-{{item.lastMessageId}}" class="tail"></view>
+  </scroll-view>
+  <view wx:if="{{updated}}" class="jump" bindtap="bottom">有新消息 ↓</view>
+  <view wx:if="{{item}}" class="composer row">
+    <textarea class="reply-text" value="{{draft}}" placeholder="继续补充问题…"
+      auto-height maxlength="500" cursor-spacing="28" disabled="{{sending}}" bindinput="type" />
+    <view class="send" bindtap="send" hover-class="pressed" role="button">{{sending?'发送中':'发送'}}</view>
+  </view>
+</view>

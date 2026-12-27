@@ -1,0 +1,4 @@
+.refund-top {margin-top:20rpx;background:#fff0ce;border-radius:30rpx;padding:37rpx 27rpx;color:#704014;font-size:25rpx;}
+.refund-left {font-weight:700;margin-top:13rpx;font-size:44rpx;word-break:break-all;}
+.refund-top image {width:200rpx;height:117rpx;}
+.all-refund {color:#82510a;margin-left:25rpx;padding:13rpx;}

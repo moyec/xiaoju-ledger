@@ -1,0 +1,29 @@
+<view class="content terms-page">
+  <view class="terms-cover row">
+    <view class="grow">
+      <view class="terms-label">小橘会员</view>
+      <view class="terms-headline">单次购买，不自动续费</view>
+      <view class="terms-summary">金额和时长以支付前确认的套餐为准。</view>
+    </view>
+    <image src="/assets/crown.png" mode="aspectFit"/>
+  </view>
+  <view class="card terms-card">
+    <view class="terms-section">
+      <view class="terms-heading row"><image src="/assets/dates.png" mode="aspectFit"/>开通与续期</view>
+      <view class="terms-text">会员绑定当前微信账号。首次开通即时生效，有效期内续费从原到期日顺延。</view>
+    </view>
+    <view class="terms-section">
+      <view class="terms-heading row"><image src="/assets/book.png" mode="aspectFit"/>到期后的账本</view>
+      <view class="terms-text">日常账本可继续记账、统计和同步。其他账本转为只读，原有数据可查看、备份和导出。</view>
+    </view>
+    <view class="terms-section">
+      <view class="terms-heading row"><image src="/assets/pay-coin.png" mode="aspectFit"/>支付与退款</view>
+      <view class="terms-text">支付前请核对微信账号和套餐金额。确认全额退款后，将撤销该笔订单对应的会员时长。</view>
+    </view>
+    <view class="terms-section">
+      <view class="terms-heading row"><image src="/assets/bell.png" mode="aspectFit"/>订阅提醒</view>
+      <view class="terms-text">每次订阅只提醒一次。微信标识会加密保存，发送前可在「记账提醒」中取消。</view>
+    </view>
+  </view>
+  <view class="secondary terms-return" bindtap="back" hover-class="pressed">返回会员中心</view>
+</view>

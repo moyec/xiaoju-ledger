@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.xiaoju.ledger.book.ExtraMapper">
+    <sql id="idList">
+        <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+    </sql>
+
+    <select id="hasRefunds" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM xj_refund WHERE book_id = #{book} AND record_id IN <include refid="idList"/>)
+    </select>
+
+    <!-- 快捷记账模板 -->
+    <insert id="putTemplates">
+        INSERT INTO xj_template (book_id, item_id, title, kind, category_id, wallet_id, amount_fen, note, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{book}, #{r.item.id}, #{r.item.title}, #{r.item.kind}, #{r.item.cat}, #{r.item.method}, #{r.item.value}, #{r.item.note}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            title = incoming.title,
+            kind = incoming.kind,
+            category_id = incoming.category_id,
+            wallet_id = incoming.wallet_id,
+            amount_fen = incoming.amount_fen,
+            note = incoming.note,
+            sort_order = incoming.sort_order
+    </insert>
+    <delete id="removeTemplates">
+        DELETE FROM xj_template WHERE book_id = #{book} AND item_id IN <include refid="idList"/>
+    </delete>
+
+    <!-- 周期记账规则 -->
+    <insert id="putRules">
+        INSERT INTO xj_cycle (book_id, item_id, title, kind, category_id, wallet_id, amount_fen, note, frequency, start_date, next_date, auto_post, paused, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{book}, #{r.item.id}, #{r.item.title}, #{r.item.kind}, #{r.item.cat}, #{r.item.method}, #{r.item.value}, #{r.item.note}, #{r.item.period}, #{r.item.start}, #{r.item.next}, #{r.item.auto}, #{r.item.paused}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            title = incoming.title,
+            kind = incoming.kind,
+            category_id = incoming.category_id,
+            wallet_id = incoming.wallet_id,
+            amount_fen = incoming.amount_fen,
+            note = incoming.note,
+            frequency = incoming.frequency,
+            start_date = incoming.start_date,
+            next_date = incoming.next_date,
+            auto_post = incoming.auto_post,
+            paused = incoming.paused,
+            sort_order = incoming.sort_order
+    </insert>
+    <delete id="removeRules">
+        DELETE FROM xj_cycle WHERE book_id = #{book} AND item_id IN <include refid="idList"/>
+    </delete>
+
+    <!-- 资产账户 -->
+    <insert id="putAssets">
+        INSERT INTO xj_asset (book_id, wallet_id, asset_type, opening_fen, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{book}, #{r.item.id}, #{r.item.type}, #{r.item.initial}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            asset_type = incoming.asset_type,
+            opening_fen = incoming.opening_fen,
+            sort_order = incoming.sort_order
+    </insert>
+    <delete id="removeAssets">
+        DELETE FROM xj_asset WHERE book_id = #{book} AND wallet_id IN <include refid="idList"/>
+    </delete>
+
+    <!-- 账户内部流水 -->
+    <insert id="putMovements">
+        INSERT INTO xj_movement (book_id, item_id, move_type, source_id, target_id, move_date, amount_fen, note, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{book}, #{r.item.id}, #{r.item.type}, #{r.item.src}, #{r.item.dest}, #{r.item.date}, #{r.item.value}, #{r.item.note}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            move_type = incoming.move_type,
+            source_id = incoming.source_id,
+            target_id = incoming.target_id,
+            move_date = incoming.move_date,
+            amount_fen = incoming.amount_fen,
+            note = incoming.note,
+            sort_order = incoming.sort_order
+    </insert>
+    <delete id="removeMovements">
+        DELETE FROM xj_movement WHERE book_id = #{book} AND item_id IN <include refid="idList"/>
+    </delete>
+
+    <!-- 支出退款 -->
+    <insert id="putRefunds">
+        INSERT INTO xj_refund (book_id, item_id, record_id, refund_date, amount_fen, note, sort_order)
+        VALUES
+        <foreach collection="rows" item="r" separator=",">
+            (#{book}, #{r.item.id}, #{r.item.record}, #{r.item.date}, #{r.item.value}, #{r.item.note}, #{r.position})
+        </foreach>
+        AS incoming ON DUPLICATE KEY UPDATE
+            record_id = incoming.record_id,
+            refund_date = incoming.refund_date,
+            amount_fen = incoming.amount_fen,
+            note = incoming.note,
+            sort_order = incoming.sort_order
+    </insert>
+    <delete id="removeRefunds">
+        DELETE FROM xj_refund WHERE book_id = #{book} AND item_id IN <include refid="idList"/>
+    </delete>
+</mapper>

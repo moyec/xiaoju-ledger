@@ -1,0 +1,15 @@
+.routine-tabs {margin-top:20rpx;padding:7rpx;}
+.routine-tabs view {line-height:65rpx;}
+.routine-hero {padding:12rpx 14rpx 6rpx 28rpx;background:#fff0cf;color:#613917;border-radius:30rpx;margin-top:24rpx;}
+.routine-hero image {width:175rpx;height:154rpx;}
+.routine-note,.routine-meta {margin-top:10rpx;font-size:25rpx;color:#80654a;}
+.suggestion,.routine-item {padding:27rpx;}
+.preset {margin:21rpx 21rpx 0 0;background:#fff5da;padding:10rpx 24rpx 10rpx 13rpx;border-radius:34rpx;}
+.preset image {width:54rpx;height:54rpx;margin-right:8rpx;}
+.routine-item .round-icon {margin-right:20rpx;width:81rpx;height:81rpx;}
+.routine-value {font-weight:650;font-size:34rpx;}
+.routine-actions {margin-top:19rpx;border-top:1rpx solid #f2eee9;padding-top:14rpx;color:#6e6058;font-size:25rpx;}
+.routine-actions view {padding:12rpx 16rpx;}
+.routine-actions view:first-child {padding-left:0;}
+.routine-actions .pill {border-radius:32rpx;background:#ffda77;color:#552d0f;padding:13rpx 24rpx;font-weight:600;}
+.form-card picker {border-bottom:1rpx solid #f0ebe7;}

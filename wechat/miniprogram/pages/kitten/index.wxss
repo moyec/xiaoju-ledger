@@ -1,0 +1,22 @@
+.kitten-cover {border-radius:38rpx;background:linear-gradient(150deg,#ffedb0,#ffd267);text-align:center;margin-top:17rpx;padding:26rpx 22rpx 25rpx;}
+.kitten-message {background:#fffdf2;color:#67411a;display:inline-block;border-radius:25rpx;font-weight:550;font-size:26rpx;line-height:1.45;padding:12rpx 26rpx;}
+.kitten-model {position:relative;width:315rpx;height:290rpx;margin:11rpx auto 13rpx;}
+.kitten-model image {position:absolute;left:0;top:0;width:100%;height:100%;}
+.kitten-model .hd-loading {opacity:0;}
+.kitten-numbers {border-top:1rpx solid #ffffff8c;padding-top:16rpx;font-size:24rpx;color:#4c361e;}
+.kitten-numbers text {display:block;font-size:38rpx;font-weight:680;}
+.closet,.badge-list {display:flex;flex-wrap:wrap;text-align:center;font-size:27rpx;}
+.closet {justify-content:space-between;}
+.outfit {width:31.5%;border:3rpx solid #f4ede6;border-radius:26rpx;background:white;margin-top:16rpx;padding:13rpx 0;}
+.outfit.wearing {border-color:#ffbf31;background:#fff4d9;}
+.outfit-art {width:139rpx;height:126rpx;margin:0 auto 12rpx;}
+.outfit .muted {margin-top:3rpx;font-size:22rpx;}
+.badge-list,.theme-list {padding:18rpx 0;}
+.badge {width:33.333%;margin:17rpx auto;}
+.badge image {width:95rpx;height:94rpx;margin:0 auto 12rpx;}
+.badge.pending {opacity:.53;filter:grayscale(1);}
+.theme-option {text-align:center;font-size:25rpx;}
+.theme-sample {border-radius:50%;width:67rpx;height:67rpx;margin:8rpx auto 12rpx;font-size:38rpx;line-height:67rpx;}
+.goal-card {padding:29rpx;}
+.goal-base {background:#eee9e3;border-radius:14rpx;height:19rpx;margin:20rpx 0;}
+.goal-base view {height:100%;background:#ffcc43;border-radius:14rpx;}

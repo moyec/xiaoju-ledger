@@ -1,0 +1,30 @@
+<view class="screen skin-{{theme}} {{ui.compact?'compact':''}} {{ui.short?'short':''}}" style="padding-top:{{ui.head}}px;padding-bottom:{{ui.safe}}px;">
+  <view class="topbar" style="{{ui.header}}">
+    <view class="navline main-head" style="height:{{ui.nav}}px">
+      <block wx:if="{{tab==='ledger'}}"><image src="/assets/logo.png" mode="aspectFit" class="logo"/><text class="brand">小橘记一笔</text><view wx:if="{{!demo}}" class="row book-switch" bindtap="navigate" data-page="books"><text class="ellipsis">{{bookTitle}}</text><image src="/assets/down.png"/></view></block>
+      <text wx:else class="main-title">{{tab==='chart'?'收支统计':tab==='budget'?'预算管理':'我的'}}</text>
+      <view wx:if="{{demo}}" class="demo-tag" bindtap="demo">示例 · 退出</view>
+    </view>
+  </view>
+  <view class="dashboard {{tab==='user'?'user-dashboard':''}}">
+    <view wx:if="{{readonly}}" class="hint" bindtap="navigate" data-page="books">当前账本只读，点此切换账本 ›</view>
+    <view wx:if="{{blocked}}" class="hint spread"><view bindtap="retry">读取失败，点此重试</view><view class="bold" bindtap="openRecovery">恢复账本</view></view>
+    <view wx:elif="{{syncLabel==='待处理冲突' || syncLabel==='同步已暂停'}}" class="hint spread" bindtap="openSync">
+      <view class="row"><image class="ico" src="/assets/warn.png"/>{{syncLabel==='待处理冲突'?'本机与云端账本有差异':'同步已暂停'}}</view>
+      <view class="row bold">查看<view class="chev"></view></view>
+    </view>
+    <block wx:if="{{tab==='ledger'}}"><include src="ledger.wxml"/></block>
+    <block wx:elif="{{tab==='chart'}}"><include src="chart.wxml"/></block>
+    <block wx:elif="{{tab==='budget'}}"><include src="budget.wxml"/></block>
+    <block wx:else><include src="user.wxml"/></block>
+  </view>
+  <view class="undo-bar spread" wx:if="{{undoId}}" style="bottom:calc(153rpx + {{ui.safe}}px)"><text>已移到最近删除</text><view bindtap="undo">撤销</view></view>
+  <view class="tabbar" style="padding-bottom:{{ui.safe}}px">
+    <view class="tab" wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="switchTab" aria-label="{{item.label}}{{item.id==='user' && feedbackUnread?'，有未读反馈':''}}" hover-class="pressed">
+      <view wx:if="{{item.id==='plus'}}" class="big-plus"></view>
+      <block wx:else><image src="/assets/{{tab===item.id?item.id+'On':item.icon}}.png" mode="aspectFit" class="tab-icon"/>
+      <view wx:if="{{item.id==='user' && feedbackUnread}}" class="reply-dot tab-reply-dot"></view>
+      <text class="tab-label {{tab===item.id?'bold':''}}">{{item.label}}</text></block>
+    </view>
+  </view>
+</view>

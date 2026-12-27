@@ -1,0 +1,17 @@
+.limits {
+  padding-bottom: 150rpx;
+}
+.action-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1rpx solid #eee5dd;
+  padding: 20rpx 30rpx;
+  font-size: 27rpx;
+}
+.action-footer .mini-action {
+  margin: 0;
+  flex-shrink: 0;
+}

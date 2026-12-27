@@ -1,0 +1,47 @@
+<view class="spread month-row">
+  <picker mode="date" fields="month" value="{{month}}" bindchange="monthChanged"><view class="month">{{mt}}<image class="down" src="/assets/down.png"/></view></picker>
+  <view class="segments"><view wx:for="{{['out','in']}}" wx:key="*this" class="{{kind===item?'chosen':''}}" data-kind="{{item}}" bindtap="setKind">{{index?'收入':'支出'}}</view></view>
+</view>
+<view class="card graph-card">
+  <view class="section-title"><image class="ico" src="/assets/pie.png"/>{{stats.label}}分类</view>
+  <view wx:if="{{!stats.list.length}}" class="empty"><image class="empty-art" src="/assets/receipt.png" mode="aspectFit"/><view>这个月还没有{{stats.label}}记录</view><view class="mini-action" bindtap="add">＋ 记一笔</view></view>
+  <view wx:else class="composition">
+    <view class="donut" style="background-image:{{stats.gradient}};">
+      <view class="hole"><text>总{{stats.label}}</text><text class="donut-number {{stats.total.length>8?'tiny-total':''}}">{{stats.total}}</text></view>
+      <block wx:for="{{stats.list}}" wx:key="id"><view wx:if="{{item.show}}" class="ring-value" style="left:{{item.left}}%;top:{{item.top}}%" data-id="{{item.id}}" bindtap="byCat">{{item.percent}}%</view></block>
+    </view>
+    <scroll-view scroll-y class="legend" enhanced show-scrollbar="{{false}}">
+      <view class="legend-list"><view class="legend-row row" wx:for="{{stats.list}}" wx:key="id" data-id="{{item.id}}" bindtap="byCat">
+        <view class="spot" style="background:{{item.color}}"></view><text class="ellipsis grow">{{item.name}}</text><text>{{item.percent}}%</text>
+      </view></view>
+    </scroll-view>
+  </view>
+</view>
+<block wx:if="{{stats.list.length}}">
+  <view class="card graph-card trend">
+    <view class="section-title"><image class="ico" src="/assets/trend.png"/>{{stats.label}}趋势</view>
+    <view class="plot">
+      <view wx:for="{{stats.marks}}" wx:key="id" style="top:{{item.top}}%" class="axis"><text>{{item.value}}</text></view>
+      <view class="trend-area" style="clip-path:{{stats.area}};-webkit-clip-path:{{stats.area}}"></view>
+      <view class="dot-wrap" wx:for="{{stats.dots}}" wx:key="date" style="left:{{item.x}}rpx;top:{{item.y}}rpx;">
+        <view wx:if="{{index+1<stats.dots.length}}" class="line" style="width:{{item.width}}rpx;transform:rotate({{item.angle}}deg)"></view>
+        <view class="dot"></view>
+        <text class="axis-label" wx:if="{{item.label}}" style="top:{{175-item.y}}rpx">{{item.label}}</text>
+        <view class="point-hit" style="width:{{stats.step>70?70:stats.step}}rpx;top:{{-item.y}}rpx" data-date="{{item.date}}" bindtap="byDay" aria-label="{{item.date}}账单"></view>
+      </view>
+    </view>
+  </view>
+  <view class="card graph-card ranking">
+    <view class="section-title"><image class="ico" src="/assets/rank.png"/>{{stats.label}}排行</view>
+    <view class="rank-row row" wx:for="{{stats.list}}" wx:key="id" data-id="{{item.id}}" bindtap="byCat" hover-class="pressed">
+      <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+      <view class="grow"><text class="bold">{{item.name}}</text><view class="track"><view class="bar" style="width:{{item.width}}%"></view></view></view>
+      <text class="rank-value">{{item.value}}</text>
+    </view>
+  </view>
+</block>
+
+<view class="card report-entry row" bindtap="navigate" data-page="report">
+  <image src="/assets/fish.png" mode="aspectFit"/>
+  <view class="grow"><view class="bold">查看收支报告</view><view class="muted">月度对比、储蓄率和全年走势</view></view><view class="chev"></view>
+</view>

@@ -1,0 +1,103 @@
+<view style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="card sync-hero row">
+      <image src="/assets/diary.png" mode="aspectFit" class="sync-art"/>
+      <view class="grow">
+        <view class="sync-title">{{state.label}}</view>
+        <view class="sync-detail">本机 {{state.count}} 笔账单</view>
+        <view wx:if="{{state.last}}" class="sync-detail">上次同步 {{state.last}}</view>
+      </view>
+    </view>
+    <view wx:if="{{state.reason}}" class="hint">{{state.reason}}</view>
+    <block wx:else>
+      <view wx:if="{{state.problem}}" class="hint">{{state.problem}}</view>
+      <block wx:if="{{state.conflict}}">
+        <view class="secondary" wx:if="{{state.conflict.incompatible}}" bindtap="reviewAll">核对全部差异</view>
+        <view class="subhead">{{state.conflict.incremental?'核对冲突项':'核对两端账本'}}</view>
+        <view wx:if="{{state.conflict.incremental}}" class="card diff-card">
+          <view class="row diff-grid">
+            <view><text>{{state.conflict.rows}}</text>冲突账单</view>
+            <view><text>{{state.conflict.automatic}}</text>自动合并账单</view>
+            <view><text>{{state.conflict.settings}}</text>冲突设置</view>
+          </view>
+          <view class="diff-note" wx:if="{{state.conflict.settingNames && !state.conflict.rows}}">{{state.conflict.settingNames}}有冲突</view>
+        </view>
+        <view wx:else class="card diff-card">
+          <view class="row diff-grid" wx:if="{{state.conflict.diff.localOnly || state.conflict.diff.remoteOnly || state.conflict.diff.changed}}">
+            <view><text>{{state.conflict.diff.localOnly}}</text>仅本机有</view>
+            <view><text>{{state.conflict.diff.remoteOnly}}</text>仅云端有</view>
+            <view><text>{{state.conflict.diff.changed}}</text>内容不同</view>
+          </view>
+          <view wx:else class="diff-same">两边的账单内容一致</view>
+          <view class="diff-note" wx:if="{{state.conflict.diff.settings}}">{{state.conflict.diff.settings}}有差异</view>
+        </view>
+        <block wx:if="{{state.conflict.rows}}">
+          <view wx:if="{{stale}}" class="hint" bindtap="compareAgain">账本有变化，点此重新核对 ›</view>
+          <view wx:elif="{{!state.conflict.incremental}}" class="secondary" bindtap="toggleReview">{{reviewing?'收起逐笔核对':'逐笔核对 '+state.conflict.rows+' 笔差异'}}</view>
+          <view wx:if="{{reviewing}}" class="card review-card">
+            <view class="spread review-heading">
+              <text class="bold">逐笔选择</text>
+              <text class="review-count">已选 {{selected}} / {{state.conflict.rows}} 笔</text>
+            </view>
+            <view class="review-note">{{state.conflict.incremental?'选中一端的版本，其他账单自动合并。':'请逐笔确认是否保留仅在一端存在的账单。两边相同的账单会保留。'}}</view>
+            <view wx:for="{{entries}}" wx:key="id" class="dispute-row">
+              <view class="spread review-line" bindtap="compareRow" data-id="{{item.id}}" hover-class="pressed">
+                <view class="grow">
+                  <view class="review-date">{{item.number}}. {{item.when}}</view>
+                  <view class="review-diff">{{item.difference}}</view>
+                </view>
+                <view class="review-detail">查看对比 ›</view>
+              </view>
+              <view class="review-options">
+                <view class="pick {{item.side==='local'?'picked':''}}" bindtap="pick" data-id="{{item.id}}" data-side="local">{{item.noLocal?'本机 · 不保留':'保留本机'}}</view>
+                <view class="pick {{item.side==='remote'?'picked':''}}" bindtap="pick" data-id="{{item.id}}" data-side="remote">{{item.noRemote?'云端 · 不保留':'保留云端'}}</view>
+              </view>
+            </view>
+            <view class="review-pager spread" wx:if="{{reviewPages>1}}">
+              <view bindtap="turn" data-step="-1" class="{{reviewPage===1?'inactive':''}}">上一页</view>
+              <text>{{reviewPage}} / {{reviewPages}}</text>
+              <view bindtap="turn" data-step="1" class="{{reviewPage===reviewPages?'inactive':''}}">下一页</view>
+            </view>
+            <view class="review-rest spread" wx:if="{{reviewPages>1 && selected<state.conflict.rows}}">
+              <view bindtap="fillRemaining" data-side="local">其余选本机</view>
+              <view bindtap="fillRemaining" data-side="remote">其余选云端</view>
+            </view>
+            <view class="review-settings" wx:if="{{state.conflict.settings}}">
+              <view class="bold">设置差异</view>
+              <view class="review-note">{{state.conflict.settingNames}}一起选择保留哪一端</view>
+              <view class="review-options">
+                <view class="pick {{settingSide==='local'?'picked':''}}" bindtap="pick" data-side="local">本机设置</view>
+                <view class="pick {{settingSide==='remote'?'picked':''}}" bindtap="pick" data-side="remote">云端设置</view>
+              </view>
+            </view>
+            <view class="primary apply-picks {{!complete || state.busy?'working':''}}" bindtap="applyPicks" aria-disabled="{{!complete || state.busy}}">{{state.busy?'正在核对…':'按选择合并'}}</view>
+            <view wx:if="{{selected || settingSide}}" class="reset-picks" bindtap="resetPicks">清空选择</view>
+          </view>
+        </block>
+        <view class="subhead" wx:if="{{reviewing}}">统一选择</view>
+        <block wx:if="{{state.conflict.incremental}}">
+          <view class="copy">以下选择只影响冲突项，其他修改会自动合并。替换前会保留一份本机恢复点。</view>
+          <view class="secondary" bindtap="resolve" data-choice="local">冲突项保留本机修改</view>
+          <view class="secondary" bindtap="resolve" data-choice="remote">冲突项保留云端修改</view>
+        </block>
+        <block wx:else>
+          <view class="copy">以下按钮将整本替换另一端，原版本会保存在本机「备份与恢复」。</view>
+          <view class="secondary" bindtap="resolve" data-choice="local">使用本机账本 · {{state.count}} 笔</view>
+          <view wx:if="{{state.conflict.available}}" class="secondary" bindtap="resolve" data-choice="remote">使用云端账本 · {{state.conflict.count}} 笔</view>
+        </block>
+        <view class="spread diff-actions">
+          <view class="quiet-action" bindtap="backup">备份与恢复</view>
+          <view class="quiet-action" bindtap="compareAgain">{{state.busy?'正在核对…':'重新核对'}}</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="subhead">{{state.enabled?'自动同步已开启':'换设备也能接着记'}}</view>
+        <view class="copy">首次同步完整账本，日常只传有变化的账单和设置。多台设备分别记账会自动合并，示例账本不会上传。</view>
+        <view class="copy">没有网络时可继续在本机记账，恢复连接后会重试。隐藏金额只影响界面显示。</view>
+        <view class="primary {{state.busy?'working':''}}" bindtap="syncNow">{{state.busy?'正在同步…':state.enabled?'立即同步':'微信登录并开启同步'}}</view>
+      </block>
+    </block>
+    <view wx:if="{{state.enabled}}" class="quiet-action" bindtap="disconnect">关闭云端同步</view>
+  </view>
+</view>

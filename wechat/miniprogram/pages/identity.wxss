@@ -1,0 +1,183 @@
+/* 两个原生页面共用身份卡。头像和编号不参与昵称的截断。 */
+.identity-card {
+  position: relative;
+  min-height: 223rpx;
+  padding: 22rpx 31rpx;
+  color: #512f16;
+  border-radius: 38rpx;
+  background:
+    radial-gradient(ellipse at 36% 0%, #fff8ec, #fff3e4 35%, transparent 77%),
+    linear-gradient(122deg, #ffebd3, #fff4e5 52%, #ffead3);
+}
+.identity-card.is-vip {
+  background:
+    radial-gradient(ellipse at 27% 48%, #fffbef, #fff2d8 42%, transparent 81%),
+    linear-gradient(143deg, #ffdfae, #fff1d9 45%, #ffdb9f);
+}
+.identity-paw, .identity-glint {
+  position: absolute;
+  pointer-events: none;
+}
+.identity-paw { opacity: .4; }
+.paw-left { width: 40rpx; height: 40rpx; right: 131rpx; top: 23rpx; transform: rotate(-20deg); }
+.paw-right { width: 35rpx; height: 35rpx; right: 46rpx; top: 46rpx; transform: rotate(21deg); }
+/* 四个弧面拼成柔和的星芒，不依赖外部图片。 */
+.identity-glint {
+  opacity: .94;
+  background:
+    radial-gradient(circle at 0 0, transparent 66%, #fff 72%) left top,
+    radial-gradient(circle at 100% 0, transparent 66%, #fff 72%) right top,
+    radial-gradient(circle at 0 100%, transparent 66%, #fff 72%) left bottom,
+    radial-gradient(circle at 100% 100%, transparent 66%, #fff 72%) right bottom;
+  background-repeat: no-repeat;
+  background-size: 51% 51%;
+}
+.glint-large { width: 44rpx; height: 44rpx; top: 35rpx; right: 114rpx; }
+.glint-small { width: 32rpx; height: 32rpx; top: 19rpx; right: 46rpx; }
+
+.avatar, .portrait {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatar {
+  position: relative;
+  width: 175rpx;
+  height: 175rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: #fff;
+  box-shadow: 0 2rpx 10rpx rgba(175, 119, 32, .09);
+}
+.portrait {
+  width: calc(100% - 16rpx);
+  height: calc(100% - 16rpx);
+  position: relative;
+  background: linear-gradient(135deg,#ffebbf,#ffdfac);
+}
+.portrait image { width: 90%; height: 90%; }
+.is-vip .avatar {
+  background: linear-gradient(165deg,#ffc455,#ffae25 25%,#ffda75 48%,#ff9e14 88%,#ffce4e);
+  box-shadow: 0 4rpx 10rpx rgba(216, 128, 29, .21);
+}
+.is-vip .avatar::before {
+  content: "";
+  position: absolute;
+  top: 6rpx;
+  bottom: 6rpx;
+  left: 6rpx;
+  right: 6rpx;
+  background: white;
+  border-radius: 50%;
+}
+.is-vip .portrait {
+  width: calc(100% - 22rpx);
+  height: calc(100% - 22rpx);
+  box-shadow: 0 0 0 2rpx #f3b444;
+}
+.identity-info { position: relative; }
+.identity-heading { padding-top: 2rpx; line-height: 54rpx; }
+.identity-name {
+  min-width: 0;
+  font-size: 40rpx;
+  font-weight: 650;
+}
+.vip-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: 108rpx;
+  height: 39rpx;
+  margin-left: 13rpx;
+  padding-right: 11rpx;
+  border: 2rpx solid #e79114;
+  border-radius: 21rpx;
+  background: linear-gradient(#fff2bd, #ffdc6b 44%, #ffc848);
+  box-shadow: inset 0 0 0 2rpx #ffefac;
+  color: #533002;
+  font-family: Arial, sans-serif;
+  font-weight: 800;
+  font-size: 24rpx;
+  letter-spacing: .6rpx;
+  line-height: 1;
+}
+.vip-crown { position: absolute; left: -5rpx; top: -10rpx; width: 49rpx; height: 49rpx; }
+.identity-detail {
+  display: flex;
+  align-items: center;
+  min-height: 69rpx;
+  font-size: 27rpx;
+  color: #835632;
+  line-height: 1.4;
+}
+.number-label { flex-shrink: 0; margin-right: 10rpx; }
+.number-value {
+  min-width: 0;
+  font-weight: 400;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .4rpx;
+  word-break: break-all;
+}
+.extended-no { font-size: 23rpx; }
+.copy-no {
+  position: relative;
+  width: 32rpx;
+  height: 32rpx;
+  margin-left: 13rpx;
+  flex-shrink: 0;
+}
+.copy-no::before, .copy-no::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  width: 22rpx;
+  height: 23rpx;
+  border-radius: 6rpx;
+  border: 3rpx solid currentColor;
+}
+.copy-no::before { top: 8rpx; left: 3rpx; }
+.copy-no::after {
+  top: 1rpx;
+  left: 10rpx;
+  clip-path: polygon(0 0,100% 0,100% 100%,60% 100%,60% 40%,0 40%);
+}
+.edit-profile {
+  position: relative;
+  color: #70411c;
+  justify-content: flex-end;
+  min-height: 86rpx;
+  width: 136rpx;
+  padding-top: 24rpx;
+  flex-shrink: 0;
+  margin-left: 12rpx;
+  font-size: 25rpx;
+}
+.edit-profile .chev, .identity-connect .chev {
+  width: 14rpx;
+  height: 14rpx;
+  border-width: 2.5rpx;
+  margin: 0 5rpx 0 10rpx;
+}
+.identity-connect { font-size: 25rpx; }
+.identity-connect .chev { flex-shrink: 0; }
+.long-identity .edit-profile { width: 46rpx; }
+.long-identity .edit-profile text { display: none; }
+
+/* 320 宽屏下用独立箭头保留入口，VIP 徽章不能被长昵称推走。 */
+@media (max-width: 354px) {
+  .identity-card { min-height: 232rpx; padding: 22rpx 28rpx; }
+  .identity-card .avatar { width: 159rpx; height: 159rpx; margin-right: 26rpx; }
+  .identity-name { font-size: 42rpx; }
+  .identity-heading { line-height: 59rpx; }
+  .identity-detail { min-height: 79rpx; font-size: 30rpx; }
+  .extended-no { font-size: 25rpx; }
+  .vip-badge { width: 130rpx; height: 46rpx; font-size: 29rpx; padding-right: 14rpx; }
+  .vip-crown { width: 57rpx; height: 57rpx; top: -11rpx; }
+  .edit-profile { width: 56rpx; padding-top: 0; }
+  .edit-profile text { display: none; }
+  .paw-left, .glint-large { width: 35rpx; height: 35rpx; right: 51rpx; top: 22rpx; }
+  .paw-right, .glint-small { width: 24rpx; height: 24rpx; right: 109rpx; top: 12rpx; }
+}

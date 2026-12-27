@@ -1,0 +1,134 @@
+.help-screen {
+  background: linear-gradient(180deg, #fff9ed 0, #fcfaf8 800rpx);
+}
+.help-cover {
+  margin-top: 16rpx;
+  padding: 30rpx 15rpx 30rpx 34rpx;
+  color: #49290d;
+  background: linear-gradient(115deg, #fff0c2, #ffda7a);
+  border-radius: 34rpx;
+}
+.help-heading {
+  font-size: 40rpx;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.help-subtitle {
+  margin: 8rpx 0 20rpx;
+  font-size: 25rpx;
+  color: #774819;
+  line-height: 1.55;
+}
+.help-demo {
+  display: inline-flex;
+  min-height: 40px;
+  background: #fffaf0;
+  padding: 15rpx 24rpx;
+  border-radius: 48rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+.help-cat {
+  width: 224rpx;
+  height: 202rpx;
+}
+.help-bar {
+  margin: 12rpx 4rpx 0;
+}
+.help-all,
+.help-feedback {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 26rpx 0 26rpx 10rpx;
+  color: #915008;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+.help-demo .chev,
+.help-feedback .chev {
+  width: 13rpx;
+  height: 13rpx;
+  margin: 0 5rpx 0 12rpx;
+}
+.help-list {
+  margin-top: 0;
+  padding: 0 30rpx;
+}
+.help-item + .help-item {
+  border-top: 1rpx solid #f1ece5;
+}
+.help-question {
+  min-height: 111rpx;
+  padding: 24rpx 0;
+  font-size: 31rpx;
+  font-weight: 550;
+  color: #2b2018;
+}
+.help-icon {
+  width: 47rpx;
+  height: 47rpx;
+  margin-right: 21rpx;
+}
+.help-arrow {
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  color: #9a8c80;
+  margin: 0 7rpx 7rpx 20rpx;
+}
+.help-open .help-question {
+  font-weight: 650;
+}
+.help-open .help-arrow {
+  transform: rotate(225deg);
+  margin: 7rpx 7rpx 0 20rpx;
+  color: #925410;
+}
+.help-answer {
+  padding-bottom: 33rpx;
+  color: #51443a;
+  font-size: 28rpx;
+  line-height: 1.65;
+}
+.help-intro {
+  margin: 0 0 18rpx 68rpx;
+}
+.help-step {
+  display: flex;
+  align-items: flex-start;
+}
+.help-step + .help-step {
+  margin-top: 15rpx;
+}
+.help-number {
+  width: 37rpx;
+  line-height: 37rpx;
+  margin: 5rpx 26rpx 0 5rpx;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 23rpx;
+  font-weight: 650;
+  background: #fff0c4;
+  color: #81470b;
+}
+.help-tip {
+  margin: 20rpx 0 0 68rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 25rpx;
+  color: #76501f;
+  background: #fff7e6;
+}
+.help-footer {
+  color: #796d63;
+  font-size: 27rpx;
+  justify-content: center;
+  margin-top: 10rpx;
+}
+/* 窄屏下保留字号下限，步骤可以自然换行。 */
+@media (max-width: 350px) {
+  .help-question { font-size: 14px; }
+  .help-answer, .help-demo, .help-all, .help-feedback, .help-footer { font-size: 13px; }
+  .help-intro, .help-tip, .help-subtitle { font-size: 12px; }
+  .help-number { font-size: 11px; }
+}

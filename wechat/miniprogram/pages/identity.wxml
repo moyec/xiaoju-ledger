@@ -1,0 +1,32 @@
+<!-- 「我的」和资料编辑页保持相同的头像、昵称和编号。复制和编辑分别响应，不嵌套点击事件。 -->
+<view class="identity-card row {{vip?'is-vip':''}} {{number.length>14?'long-identity':''}} {{editingProfile?'editing-identity':'profile'}}">
+  <block wx:if="{{vip}}">
+    <view class="identity-glint glint-large" aria-hidden="true"></view>
+    <view class="identity-glint glint-small" aria-hidden="true"></view>
+  </block>
+  <block wx:else>
+    <image class="identity-paw paw-left" src="/assets/paw.png" mode="aspectFit" aria-hidden="true"/>
+    <image class="identity-paw paw-right" src="/assets/paw.png" mode="aspectFit" aria-hidden="true"/>
+  </block>
+  <view class="avatar" bindtap="openProfile" data-field="avatar" hover-class="pressed" aria-role="button" aria-label="{{editingProfile?'选择头像':'编辑个人信息'}}">
+    <view class="portrait"><image wx:if="{{avatar}}" src="/assets/{{avatar}}.png" mode="aspectFit"/></view>
+  </view>
+  <view class="identity-info grow">
+    <view class="row identity-heading" bindtap="openProfile" data-field="nickname" hover-class="pressed" aria-role="button" aria-label="{{editingProfile?'编辑昵称':'编辑个人信息'}}">
+      <text class="profile-name identity-name ellipsis">{{nickname || '小橘同学'}}</text>
+      <view wx:if="{{vip}}" class="vip-badge" aria-label="VIP 会员">
+        <image class="vip-crown" mode="aspectFit" src="/assets/vip-crown.svg" aria-hidden="true"/>VIP
+      </view>
+    </view>
+    <view wx:if="{{demo}}" class="identity-detail">示例账本 · 仅供体验</view>
+    <view wx:elif="{{number}}" class="identity-detail profile-no {{number.length>14?'extended-no':''}}" bindtap="copyNumber" aria-role="button" aria-label="复制用户编号 {{number}}" hover-class="pressed">
+      <text class="number-label">编号</text><text class="number-value">{{number}}</text>
+      <view class="copy-no num-copy" aria-hidden="true"></view>
+    </view>
+    <view wx:elif="{{!linked}}" class="identity-detail identity-connect" bindtap="connect" hover-class="pressed" aria-role="button">连接微信获取编号 <view class="chev"></view></view>
+    <view wx:elif="{{editingProfile}}" class="identity-detail">{{error?'编号暂不可用':'正在读取用户编号…'}}</view>
+    <view wx:elif="{{profileError}}" class="identity-detail" bindtap="fetchProfile" hover-class="pressed">编号读取失败，点此重试</view>
+    <view wx:else class="identity-detail">正在读取用户编号…</view>
+  </view>
+  <view wx:if="{{!editingProfile}}" class="edit-profile row" bindtap="openProfile" aria-label="编辑资料" aria-role="button" hover-class="pressed"><text>编辑资料</text><view class="chev"></view></view>
+</view>

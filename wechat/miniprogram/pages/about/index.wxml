@@ -1,0 +1,35 @@
+<view class="screen about-screen {{ui.compact?'about-compact':''}} {{ui.short?'about-short':''}}" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="about-brand">
+      <view class="about-art" aria-hidden="true">
+        <image class="about-cat" src="/assets/diary.png" mode="aspectFit"/>
+        <image class="about-paw about-left" src="/assets/paw.png" mode="aspectFit"/>
+        <image class="about-paw about-right" src="/assets/paw.png" mode="aspectFit"/>
+      </view>
+      <view class="about-name">小橘记一笔</view>
+      <view class="about-version">版本 {{version}}</view>
+    </view>
+
+    <view class="card about-notes">
+      <view class="about-item" wx:for="{{sections}}" wx:key="id" id="about-{{item.id}}">
+        <view class="about-icon about-{{item.id}}">
+          <image wx:if="{{item.id==='vip'}}" src="/assets/vip-crown.svg" mode="aspectFit" aria-hidden="true"/>
+          <image wx:else src="/assets/{{item.icon}}.png" mode="aspectFit" aria-hidden="true"/>
+        </view>
+        <view class="grow">
+          <view class="about-title">{{item.title}}</view>
+          <view class="about-line" wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this">{{line}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="row about-links">
+      <view class="row about-link" bindtap="navigate" data-page="help" hover-class="pressed" aria-role="link">使用帮助<view class="chev"></view></view>
+      <block wx:if="{{!demo}}">
+        <view class="about-divider" aria-hidden="true"></view>
+        <view class="row about-link" bindtap="navigate" data-page="feedback" hover-class="pressed" aria-role="link">意见反馈<view class="chev"></view></view>
+      </block>
+    </view>
+  </view>
+</view>

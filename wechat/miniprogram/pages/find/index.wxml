@@ -1,0 +1,60 @@
+<view style="{{ui.content}}"><include src="../head.wxml"/>
+  <view class="content">
+    <view class="spread">
+      <picker wx:if="{{scope==='month'}}" mode="date" fields="month" start="1900-01" end="2199-12" value="{{month}}" bindchange="monthChanged"><view class="month">{{mt}}<image class="down" src="/assets/down.png"/></view></picker>
+      <view wx:else class="month">{{scope==='all'?'全部月份':'自选日期'}}</view>
+      <view class="row calendar-toggle" bindtap="calendar"><image class="ico" src="/assets/{{calendar?'search':'calendar'}}.png"/>{{calendar?'搜索':'日历'}}</view>
+    </view>
+    <view class="card form-card filter">
+      <view class="field">
+        <image class="ico" src="/assets/search.png"/>
+        <input class="grow" value="{{keyword}}" placeholder="搜索备注、分类或支付方式" data-field="keyword" bindinput="fieldChanged" maxlength="80" confirm-type="search"/>
+        <view class="reset" bindtap="clear">重置</view>
+      </view>
+      <view class="segments find-scopes" wx:if="{{!calendar}}">
+        <view wx:for="{{scopes}}" wx:key="id" class="{{item.id===scope?'chosen':''}}" data-id="{{item.id}}" bindtap="scopeChanged">{{item.name}}</view>
+      </view>
+      <view class="field find-range" wx:if="{{scope==='range'}}">
+        <picker mode="date" value="{{start}}" start="1900-01-01" end="2199-12-31" data-field="start" bindchange="fieldChanged">
+          <view class="row">{{start}}<image class="down" src="/assets/down.png"/></view>
+        </picker>
+        <text class="muted">至</text>
+        <picker mode="date" value="{{end}}" start="1900-01-01" end="2199-12-31" data-field="end" bindchange="fieldChanged">
+          <view class="row">{{end}}<image class="down" src="/assets/down.png"/></view>
+        </picker>
+      </view>
+      <view class="field find-options">
+        <picker range="{{types}}" value="{{type}}" bindchange="typeChanged" class="find-type"><view class="row">{{types[type]}}<image class="down" src="/assets/down.png"/></view></picker>
+        <picker range="{{cats}}" range-key="name" value="{{catIndex}}" bindchange="catChanged" class="find-cat">
+          <view class="row"><text class="ellipsis">{{cats[catIndex].name}}</text><image class="down" src="/assets/down.png"/></view>
+        </picker>
+        <picker range="{{methods}}" range-key="name" value="{{methodIndex}}" bindchange="methodChanged" class="find-method">
+          <view class="row"><text class="ellipsis">{{methods[methodIndex].name}}</text><image class="down" src="/assets/down.png"/></view>
+        </picker>
+      </view>
+      <view class="field find-money" wx:if="{{!hidden}}">
+        <text class="find-currency">¥</text>
+        <input class="grow" type="digit" data-field="minimum" value="{{minimum}}" placeholder="最低金额" bindinput="fieldChanged" maxlength="12" confirm-type="done"/>
+        <text class="muted">至</text>
+        <text class="find-currency">¥</text>
+        <input class="grow" type="digit" data-field="maximum" value="{{maximum}}" placeholder="最高金额" bindinput="fieldChanged" maxlength="12" confirm-type="done"/>
+      </view>
+      <view class="filter-error" wx:if="{{invalid}}">{{invalid}}</view>
+    </view>
+    <view class="card cal" wx:if="{{calendar}}">
+      <view class="weekday" wx:for="{{week}}" wx:key="*this">{{item}}</view>
+      <view wx:for="{{cells}}" wx:key="id" class="day {{item.today?'today':''}} {{date && date===item.date?'chosen-day':''}}" data-date="{{item.date}}" bindtap="day">
+        <view>{{item.day||''}}<text wx:if="{{item.marked}}"></text></view>
+      </view>
+    </view>
+    <view wx:if="{{!invalid}}" class="spread result"><text>{{total}} 笔</text><text>支出 {{out}}　收入 {{income}}</text></view>
+    <block wx:if="{{resultPages>1}}"><include src="pager.wxml"/></block>
+    <view wx:if="{{!invalid}}" class="card ledger-card">
+      <include src="../rows.wxml"/>
+      <view class="empty" wx:if="{{!total}}">没有符合条件的账单<view class="quiet-action" bindtap="clear">重置筛选</view></view>
+    </view>
+    <block wx:if="{{resultPages>1 && !more}}"><include src="pager.wxml"/></block>
+    <view class="primary" bindtap="add">＋ {{addLabel}}</view>
+  </view>
+  <view class="undo-bar spread" wx:if="{{undoId}}" style="bottom:calc(26rpx + {{ui.safe}}px)"><text>已移到最近删除</text><view bindtap="undo">撤销</view></view>
+</view>

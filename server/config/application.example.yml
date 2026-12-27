@@ -1,0 +1,24 @@
+# 复制为 server/config/application.yml。本文件只有占位符，实际值仅写在本地副本中。
+# 初始化脚本创建 ledger_demo 和 ledger_app，若使用其他数据库请同步修改下面两项。
+DB_URL: 'jdbc:mysql://127.0.0.1:3306/ledger_demo?connectionTimeZone=UTC&characterEncoding=UTF-8'
+DB_USERNAME: 'ledger_app'
+DB_PASSWORD: ''
+WX_APP_ID: ''
+WX_APP_SECRET: ''
+
+# 微信支付、发货上报与订阅消息均默认关闭。凭据文件保存在项目目录之外。
+WX_MCH_ENABLED: false
+WX_MCH_ACCEPT_ORDERS: false
+WX_MCH_IOS_ENABLED: false
+WX_MCH_UPLOAD_SHIPPING: false
+WX_MCH_CERTIFICATE_TRANSITION: false
+WX_MCH_ID: ''
+WX_MCH_API_V3_KEY: ''
+WX_MCH_CERT_SERIAL: ''
+WX_MCH_PRIVATE_KEY_PATH: ''
+WX_PAY_PUBLIC_KEY_ID: ''
+WX_PAY_PUBLIC_KEY_PATH: ''
+WX_MCH_NOTIFY_URL: ''
+WX_CONTACT_KEY: ''
+WX_REMINDER_ENABLED: false
+WX_REMINDER_TEMPLATE_ID: ''

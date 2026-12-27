@@ -1,0 +1,28 @@
+<view class="screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="refund-top row">
+      <view class="grow">
+        <view class="ellipsis">{{name}} · 原支出 ¥{{original}}</view>
+        <view class="refund-left">可退 ¥{{left}}</view>
+      </view>
+      <image src="/assets/receipt.png" mode="aspectFit"/>
+    </view>
+    <block wx:if="{{can}}">
+      <view class="card form-card">
+        <view class="field">退款金额<input type="digit" maxlength="11" value="{{amount}}" placeholder="0.00" data-field="amount" bindinput="input"/><text wx:if="{{!hidden}}" class="all-refund" bindtap="all">全退</text></view>
+        <picker mode="date" start="{{start}}" end="2199-12-31" value="{{date}}" data-field="date" bindchange="input"><view class="field">退款日期<view class="row">{{date}}<view class="chev"></view></view></view></picker>
+        <view class="field">备注<input maxlength="80" placeholder="选填" value="{{note}}" data-field="note" bindinput="input"/></view>
+      </view>
+      <view class="primary" bindtap="save">保存退款记录</view>
+    </block>
+    <view class="copy">退款退回原账户，冲减原支出月份的消费和预算，不计入收入。这里只记账，不会发起实际退款。</view>
+    <view wx:if="{{list.length}}" class="subhead">已记录的退款</view>
+    <view class="card form-card" wx:if="{{list.length}}">
+      <view class="field" wx:for="{{list}}" wx:key="id">
+        <view class="grow"><view class="bold">¥{{item.value}}</view><view class="muted ellipsis">{{item.date}} {{item.note}}</view></view>
+        <view class="danger" data-id="{{item.id}}" bindtap="remove">撤销</view>
+      </view>
+    </view>
+  </view>
+</view>

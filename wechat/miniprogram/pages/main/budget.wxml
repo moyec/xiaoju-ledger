@@ -1,0 +1,30 @@
+<view class="spread month-row">
+  <picker mode="date" fields="month" value="{{month}}" bindchange="monthChanged"><view class="month">{{mt}}<image class="down" src="/assets/down.png"/></view></picker>
+  <view class="row setup" bindtap="limits"><image class="ico" src="/assets/pencil.png"/>设置预算</view>
+</view>
+<view class="hero budget-hero">
+  <image class="pig" mode="aspectFit" src="/assets/pig.png"/>
+  <view class="hero-label">{{budget.exceeded && budget.active?'超出预算':'剩余预算'}}</view>
+  <view class="hero-value {{budget.amount.length>8?'smaller':''}} {{budget.amount.length>10?'smallest':''}} {{budget.amount.length>15?'huge':''}}"><text wx:if="{{budget.active}}">¥</text>{{budget.active?budget.amount:'未设置'}}</view>
+  <view class="cash-bottom"><view>已用<text class="{{out.length>14?'long very-long':out.length>9?'long':''}}">{{out}}</text></view><view>总预算<text class="{{budget.limit.length>9?'long':''}}">{{budget.active?budget.limit:'—'}}</text></view></view>
+  <view class="track total-track"><view class="bar {{budget.exceeded?'red':''}}" style="width:{{budget.fill}}%"></view><text wx:if="{{budget.active}}" class="track-amt">{{budget.percent}}%</text></view>
+</view>
+<view wx:if="{{budget.active && budget.remainingDays}}" class="card daily-limit spread">
+  <view><view class="bold">每天还可花</view><view class="muted">剩余 {{budget.remainingDays}} 天，含今天</view></view>
+  <view class="section-title">¥ {{budget.daily}}</view>
+</view>
+<view class="card budgets">
+  <view class="section-title">分类预算</view>
+  <view class="empty" wx:if="{{!budget.rows.length}}"><image src="/assets/receipt.png" class="empty-art" mode="aspectFit"/><view>{{budget.active?'还没有分配分类预算':'设置本月预算，看看还能花多少'}}</view><view class="mini-action" bindtap="limits">设置预算</view></view>
+  <view wx:for="{{budget.rows}}" wx:key="id" class="limit-row row" data-id="{{item.id}}" bindtap="byCat" hover-class="pressed">
+    <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+    <view class="limit-body grow">
+      <view class="spread">
+        <view class="row grow"><text class="bold ellipsis">{{item.name}}</text><image wx:if="{{item.warning}}" class="warning-icon" src="/assets/warn.png"/></view>
+        <view class="limit-figures"><text class="bold">{{item.used}}</text> / {{item.limit}}</view>
+      </view>
+      <view class="track"><view class="bar" style="width:{{item.fill}}%;background:{{item.color}}"></view><text class="track-amt">{{item.percent}}%</text></view>
+    </view>
+  </view>
+  <view wx:if="{{budget.hints.length}}" class="hint"><image class="ico" src="/assets/bell.png"/><view><view wx:for="{{budget.hints}}" wx:key="*this">{{item}}</view></view></view>
+</view>

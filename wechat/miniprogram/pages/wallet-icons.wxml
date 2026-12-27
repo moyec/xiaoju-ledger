@@ -1,0 +1,8 @@
+<view class="pay-icon-grid">
+  <view wx:for="{{walletIcons}}" wx:key="id" class="pay-option" bindtap="choose" data-icon="{{item.id}}" aria-label="{{item.name}}图标">
+    <view class="pay-tile {{icon===item.id?'pay-chosen':''}}">
+      <image src="/assets/pay-{{item.id}}.png" mode="aspectFit"/>
+      <text wx:if="{{icon===item.id}}" class="pay-check">✓</text>
+    </view>
+  </view>
+</view>

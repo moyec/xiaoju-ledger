@@ -1,0 +1,18 @@
+.bin-head {
+  padding: 26rpx 28rpx;
+  background: linear-gradient(120deg, #ffe8ac, #fff5df);
+}
+.bin-art { width: 152rpx; height: 136rpx; margin-left: 18rpx; }
+.bin-copy { color: #715332; line-height: 1.55; font-size: 25rpx; margin-top: 9rpx; }
+.empty .muted { margin-top: 14rpx; }
+.bin-tools { margin: 12rpx 6rpx 0; }
+.bin-tools .danger { padding: 24rpx 6rpx 22rpx 32rpx; font-size: 27rpx; }
+.bin-list { padding: 0 24rpx; margin-top: 0; }
+.bin-item { padding: 24rpx 0 18rpx; }
+.bin-item + .bin-item { border-top: 1rpx solid #f0ebe5; }
+.bin-item .round-icon { width: 80rpx; height: 80rpx; margin-right: 19rpx; }
+.bin-date { color: #756e64; font-size: 22rpx; margin-top: 6rpx; }
+.bin-value { font-size: 32rpx; font-weight: 650; margin-left: 10rpx; }
+.bin-actions { margin: 14rpx 0 0 99rpx; font-size: 27rpx; }
+.discard { padding: 16rpx 33rpx; color: #6d655c; }
+.recover { background: #ffdb79; padding: 13rpx 34rpx; border-radius: 30rpx; font-weight: 600; }

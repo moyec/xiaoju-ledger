@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/main/index",
+    "pages/profile/index",
+    "pages/record/index",
+    "pages/detail/index",
+    "pages/find/index",
+    "pages/limits/index",
+    "pages/manage/index",
+    "pages/files/index",
+    "pages/sync/index",
+    "pages/recent/index",
+    "pages/vip/index",
+    "pages/routines/index",
+    "pages/reminder/index",
+    "pages/refund/index",
+    "pages/assets/index",
+    "pages/books/index",
+    "pages/report/index",
+    "pages/kitten/index",
+    "pages/feedback/index",
+    "pages/conversation/index",
+    "pages/help/index",
+    "pages/about/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "小橘记一笔",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fcf9f6",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

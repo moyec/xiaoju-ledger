@@ -1,0 +1,57 @@
+<view style="{{ui.content}}" class="screen vip-screen">
+  <include src="../head.wxml"/>
+  <block wx:if="{{reading}}"><include src="terms.wxml"/></block>
+  <view class="content" wx:else>
+    <view class="vip-cover row">
+      <view class="grow">
+        <view class="vip-kicker">小橘记一笔  ·  VIP</view>
+        <view class="vip-name">{{demo?'示例体验':active?'小橘会员':'和小橘一起攒钱'}}</view>
+        <view class="vip-line" wx:if="{{demo}}">仅体验功能，不开通会员</view>
+        <view class="vip-line" wx:elif="{{paused}}">会员已暂停，请通过意见反馈联系小橘</view>
+        <view class="vip-line" wx:elif="{{until}}">{{until}}{{active?' 到期':' 已到期'}}</view>
+        <view class="vip-line" wx:else>记清每一笔，看见小目标</view>
+        <view class="vip-link" wx:if="{{!demo && !logged}}" bindtap="login">连接微信，查看权益 ›</view>
+        <view class="vip-link" wx:if="{{trial && trialDays}}" bindtap="start">免费试用 {{trialDays}} 天 ›</view>
+      </view>
+      <image class="vip-cat" mode="aspectFit" src="/assets/crown.png"/>
+    </view>
+    <view wx:if="{{accountError}}" class="hint" bindtap="load">{{accountError}} · 点此重试</view>
+    <view class="spread subhead"><text>选择套餐</text><text class="muted">单次购买 · 不自动续费</text></view>
+    <view class="plan-box" wx:if="{{plans.length}}">
+      <view wx:for="{{plans}}" wx:key="code" class="plan {{selected.code===item.code?'picked':''}}" data-code="{{item.code}}" bindtap="select">
+        <view wx:if="{{item.recommended}}" class="pick-flag">推荐</view>
+        <view class="plan-title">{{item.title}}</view>
+        <view class="plan-money {{item.price.length>5?'long-price':''}}">{{item.price}}</view>
+        <view class="muted">{{item.months===1?'1 个月':item.average+' / 月'}}</view>
+      </view>
+    </view>
+    <view wx:else class="card loading-row" bindtap="load">{{loading?'正在获取套餐…':error?error+' · 点击重试':'暂无在售套餐'}}</view>
+    <block wx:if="{{enabled && ready && !paused}}">
+      <view class="primary" bindtap="buy">{{busy?'请稍候…':(active?'续费':'开通')+' · 微信支付 '+selected.price+' / '+selected.months+' 个月'}}</view>
+      <view class="row agreement">
+        <view class="row consent" bindtap="agree" role="checkbox" aria-checked="{{agreed}}"><view class="tick {{agreed?'ticked':''}}">{{agreed?'✓':''}}</view>已阅读并同意</view>
+        <view class="terms-link" bindtap="terms" hover-class="pressed">《会员服务说明》</view>
+      </view>
+    </block>
+    <view class="subtle terms-link" wx:elif="{{paused}}" bindtap="navigate" data-page="feedback">联系小橘 ›</view>
+    <view class="subtle" wx:elif="{{plans.length}}">{{demo?'示例账本中不能购买':enabled?'连接微信账号后可购买':unavailable?'当前设备暂不支持购买':'购买暂未开放'}}<text class="terms-link" bindtap="terms"> · 会员服务说明</text></view>
+    <view wx:else class="subtle terms-link" bindtap="terms">查看会员服务说明 ›</view>
+    <view class="subhead">会员权益</view>
+    <view class="card privileges">
+      <view class="right row" wx:for="{{rights}}" wx:key="label">
+        <image src="/assets/{{item.icon}}.png" mode="aspectFit"/>
+        <view class="grow"><view class="bold">{{item.label}}</view><view class="muted">{{item.note}}</view></view>
+      </view>
+    </view>
+    <view class="copy">日常记账、月预算、基础统计、云同步、导出和本机备份恢复永久免费。到期后仍可查看和导出已有数据。</view>
+    <view wx:if="{{logged}}" class="secondary" bindtap="history">{{history?'收起订单':'订单记录'}}</view>
+    <view wx:if="{{history}}" class="card form-card">
+      <view wx:if="{{!orders.length}}" class="loading-row">还没有订单</view>
+      <view class="field" wx:for="{{orders}}" wx:key="orderNo">
+        <view><view class="bold">{{item.title}} · {{item.price}}</view><view class="muted">{{item.date}} · {{item.label}}</view></view>
+        <view wx:if="{{verificationAvailable && item.verifiable && (item.state==='PENDING'||item.state==='PAID')}}" data-id="{{item.orderNo}}" class="vip-link" bindtap="check">核对状态</view>
+      </view>
+    </view>
+    <view wx:if="{{logged}}" class="quiet-action" bindtap="disconnect">断开本机微信账号</view>
+  </view>
+</view>

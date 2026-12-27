@@ -1,0 +1,70 @@
+<view class="screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="spread report-top">
+      <view class="row date-nav">
+        <view bindtap="step" data-step="-1">‹</view>
+        <picker mode="date" fields="month" start="1900-01" end="2199-12" value="{{month}}" bindchange="month"><view class="bold">{{selected}}</view></picker>
+        <view bindtap="step" data-step="1">›</view>
+      </view>
+      <view class="segments"><view class="{{annual?'':'chosen'}}" data-kind="month" bindtap="period">月报</view><view class="{{annual?'chosen':''}}" data-kind="year" bindtap="period">年报</view></view>
+    </view>
+    <view class="report-cover">
+      <view class="row">
+        <view class="grow"><view class="ellipsis">{{book}} · {{annual?'年度':'月度'}}结余</view>
+          <view class="report-net">{{info.net}}</view>
+          <view>{{info.days}} 天记账 · 共 {{info.count}} 笔</view>
+        </view>
+        <image src="/assets/{{annual?'crown':'fish'}}.png" mode="aspectFit"/>
+      </view>
+      <view class="row report-pair">
+        <view class="grow">收入<text>{{info.income}}</text>比{{info.previous}}{{info.lastIn}}</view>
+        <view class="grow">支出<text>{{info.out}}</text>比{{info.previous}}{{info.lastOut}}</view>
+      </view>
+    </view>
+    <view class="card report-rates row">
+      <view class="grow"><text>{{info.saving}}</text>储蓄率</view>
+      <view class="grow"><text>{{info.usage}}</text>预算使用率</view>
+    </view>
+    <view class="card bars" wx:if="{{annual}}">
+      <view class="spread"><view class="bold">全年走势</view><view class="muted row"><view class="bar-key cost"></view>支出<view class="bar-key gain"></view>收入</view></view>
+      <view class="chart-bars">
+        <view class="month-col" wx:for="{{info.trend}}" wx:key="id" bindtap="pick" data-index="{{index}}">
+          <view class="shape {{picked.id===item.id?'focused':''}}"><view class="cost" style="height:{{item.expense}}%"></view><view class="gain" style="height:{{item.income}}%"></view></view>
+          <view>{{item.label}}</view>
+        </view>
+      </view>
+      <view class="muted" wx:if="{{!picked}}">点月份可看当月收支</view>
+      <view class="muted" wx:else bindtap="showMonth">{{picked.label}} 月 · 支出 {{picked.amount}} · 收入 {{picked.received}} ›</view>
+    </view>
+    <view class="card report-rank">
+      <view class="spread">
+        <view class="bold">消费排行</view>
+        <view class="row dims"><view bindtap="dimension" data-kind="categories" class="{{dimension==='categories'?'active':''}}">按分类</view><view bindtap="dimension" data-kind="wallets" class="{{dimension==='wallets'?'active':''}}">按账户</view></view>
+      </view>
+      <view class="row filters" wx:if="{{paid}}">
+        <picker class="grow" value="{{cat}}" range="{{cats}}" range-key="name" data-field="cat" bindchange="filter"><view class="row"><text class="ellipsis">{{cats[cat].name}}</text><image src="/assets/down.png"/></view></picker>
+        <picker class="grow" value="{{method}}" range="{{methods}}" range-key="name" data-field="method" bindchange="filter"><view class="row"><text class="ellipsis">{{methods[method].name}}</text><image src="/assets/down.png"/></view></picker>
+        <view bindtap="reset" class="muted">重置</view>
+      </view>
+      <view wx:if="{{!list.length}}" class="empty">这段时间没有支出</view>
+      <block wx:for="{{list}}" wx:key="id">
+        <view class="row rank-line" wx:if="{{index<5 || expanded}}">
+          <image src="/assets/{{item.icon}}.png" mode="aspectFit"/>
+          <view class="grow"><view class="spread"><text>{{item.name}}</text><text class="bold">{{item.amount}}</text></view>
+            <view class="ranking-base"><view style="width:{{item.fill}}%"></view></view>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{list.length>5}}" class="quiet-action" bindtap="more">{{expanded?'收起':'查看全部'}}</view>
+    </view>
+    <view wx:if="{{!demo && !cat && !method}}" class="secondary" bindtap="compareBooks">{{busy?'获取中…':'比较云端账本'}}</view>
+    <view wx:if="{{compared}}" class="card form-card">
+      <view class="field" wx:for="{{compare}}" wx:key="id">
+        <view class="grow"><view class="bold ellipsis">{{item.title}}</view><view class="muted">{{item.count}} 笔</view></view>
+        <view class="comparison"><view>支出 {{item.out}}</view><view class="green">收入 {{item.income}}</view></view>
+      </view>
+    </view>
+    <view class="copy">退款冲减原支出。储蓄率为结余除以收入，无收入时不计算。预算使用率只统计已设预算的月份。{{compared?'跨账本比较仅包含已同步的账单。':''}}</view>
+  </view>
+</view>

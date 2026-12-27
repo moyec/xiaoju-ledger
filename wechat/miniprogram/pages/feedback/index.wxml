@@ -1,0 +1,80 @@
+<view class="screen" style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view wx:if="{{demo}}" class="empty">
+      <image class="note-cat" src="/assets/diary.png" mode="aspectFit"/>
+      <view class="bold">示例账本不会提交反馈</view>
+      <view class="copy">请先在「我的」退出示例账本。</view>
+    </view>
+    <block wx:else>
+      <view class="segments feedback-tabs">
+        <view class="{{mode==='write'?'chosen':''}}" data-mode="write" bindtap="change">写反馈</view>
+        <view class="{{mode==='mine'?'chosen':''}}" data-mode="mine" bindtap="change">我的反馈<text class="unread-dot" wx:if="{{unread}}"></text></view>
+      </view>
+      <view wx:if="{{problem}}" class="hint">{{problem}}</view>
+      <block wx:if="{{mode==='write'}}">
+        <view class="note-hero row">
+          <view class="grow"><view class="note-title">和小橘说说</view><view class="note-sub">遇到问题或有新想法，都可以写在这里。</view></view>
+          <image class="note-cat" src="/assets/diary.png" mode="aspectFit"/>
+        </view>
+        <view class="subhead">反馈类型</view>
+        <view class="note-options row">
+          <view wx:for="{{types}}" wx:key="id" class="option {{category===item.id?'picked':''}}" data-id="{{item.id}}" bindtap="choose">{{item.label}}</view>
+        </view>
+        <view class="card note-form">
+          <view class="bold">反馈内容</view>
+          <textarea class="note-input" value="{{message}}" bindinput="input" maxlength="500" disabled="{{busy}}"
+            cursor-spacing="36" placeholder="{{category==='issue'?'在哪个页面遇到了问题？可以写下操作步骤和看到的提示。':category==='idea'?'你希望增加什么功能？它会在哪些时候帮到你？':'告诉我们你的想法…'}}"/>
+          <view class="note-count muted">{{message.length}} / 500</view>
+        </view>
+        <view class="note-tip muted">反馈不会附带账本，请勿填写密码、验证码或完整账单。</view>
+        <view wx:if="{{logged && !accepting}}" class="hint" data-mode="mine" bindtap="change">暂时停止接收新反馈，已有对话仍可继续追问 ›</view>
+        <view wx:elif="{{logged}}" class="primary" bindtap="submit" hover-class="pressed">{{busy?'请稍候…':'提交反馈'}}</view>
+        <view wx:else class="primary" bindtap="login">{{busy?'连接中…':'连接微信，继续提交'}}</view>
+        <view class="note-foot muted">回复可在「我的反馈」中查看</view>
+      </block>
+      <view wx:elif="{{!logged}}" class="empty">
+        <image class="note-cat" src="/assets/diary.png" mode="aspectFit"/>
+        <view>连接微信后查看你的反馈和回复</view>
+        <view class="mini-action" bindtap="login">{{busy?'连接中…':'连接微信'}}</view>
+      </view>
+      <block wx:else>
+        <view wx:if="{{rows.length}}" class="note-hero row conversation-hero">
+          <view class="grow"><view class="note-title">{{unread?'小橘回复你啦':'我的反馈'}}</view>
+            <view class="note-sub">还有疑问？可以在原来的反馈里继续聊。</view>
+          </view>
+          <image class="note-cat" mode="aspectFit" src="/assets/agent.png"/>
+        </view>
+        <view class="spread note-tools">
+          <text class="note-filter">全部反馈 {{total}}</text>
+          <view class="note-link" bindtap="refresh"><view class="refresh-symbol"></view>{{busy?'加载中…':'刷新'}}</view>
+        </view>
+        <view class="empty" wx:if="{{!rows.length && !busy && !problem}}">
+          <image class="note-cat" src="/assets/diary.png" mode="aspectFit"/>
+          <view>还没有提交过反馈</view>
+          <view wx:if="{{mode==='mine'}}" class="mini-action" data-mode="write" bindtap="change">写反馈</view>
+        </view>
+        <view wx:for="{{rows}}" wx:key="id" class="card note-card">
+          <view data-id="{{item.id}}" bindtap="openThread" hover-class="pressed">
+            <view class="spread">
+              <view class="row note-kind"><text>{{item.label}}</text><text class="muted">#{{item.id}}</text></view>
+              <text class="note-status {{item.state!=='PENDING'?'answered':''}} {{item.unread?'has-new':''}}">{{item.unread?'新回复':item.status}}</text>
+            </view>
+            <view class="note-content topic">{{item.content}}</view>
+            <view wx:if="{{item.count>1}}" class="note-answer">
+              <view class="row bold"><image src="/assets/paw.png" mode="aspectFit"/>{{item.agent?'小橘':'用户补充'}}<text class="muted note-at">{{item.lastAt}}</text></view>
+              <view class="note-content">{{item.last}}</view>
+            </view>
+            <view class="spread note-open"><text class="muted">共 {{item.count}} 条消息</text><view class="note-link">查看对话<view class="chev"></view></view></view>
+          </view>
+        </view>
+        <view class="muted note-foot privacy" wx:if="{{rows.length}}"><view class="shield-symbol"></view>反馈不会自动附带你的个人账单</view>
+        <view wx:if="{{next || page>1}}" class="spread note-pager">
+          <view class="note-link" data-direction="prev" bindtap="turn">{{page>1?'上一页':''}}</view>
+          <text class="muted">第 {{page}} 页</text>
+          <view class="note-link" data-direction="next" bindtap="turn">{{next?'下一页':''}}</view>
+        </view>
+      </block>
+    </block>
+  </view>
+</view>

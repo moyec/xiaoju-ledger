@@ -1,0 +1,49 @@
+<view style="{{ui.content}}">
+  <include src="../head.wxml"/>
+  <view class="content">
+    <view class="hint" wx:if="{{demo}}">当前为示例账本，导出仅包含示例数据。请退出示例后再恢复个人备份。</view>
+    <view class="hint" wx:if="{{blocked}}">本机账本暂时无法读取，请尝试恢复已有备份。</view>
+    <view class="card restore-point" wx:for="{{points}}" wx:for-item="point" wx:key="tag">
+      <view class="row">
+        <image class="point-art" src="/assets/folder.png" mode="aspectFit"/>
+        <view class="grow">
+          <view class="bold">{{point.label}}</view>
+          <view class="muted">{{point.time}} · {{point.count}} 笔</view>
+        </view>
+      </view>
+      <view class="point-tip">{{points.length>1?'逐笔合并前的两份账本，下次替换时更新。':'仅保留最近一份，清理微信存储前请先备份。'}}</view>
+      <view class="spread point-actions">
+        <view class="point-clear" data-tag="{{point.tag}}" bindtap="clearPoint">清除恢复点</view>
+        <view class="point-use" data-tag="{{point.tag}}" bindtap="restorePoint" hover-class="pressed">恢复此账本</view>
+      </view>
+    </view>
+    <block wx:if="{{isCSV}}">
+      <picker mode="date" fields="month" value="{{month}}" bindchange="change"><view class="month">{{mt}}<image class="down" src="/assets/down.png"/></view></picker>
+      <view class="card form-card">
+        <view class="field">账单笔数<text>{{count}}</text></view>
+        <view class="field">支出<text>¥{{out}}</text></view>
+        <view class="field">收入<text class="green">¥{{income}}</text></view>
+      </view>
+      <view class="copy">CSV 表格包含日期、时间、收支类型、分类、金额、支付方式与备注。需要换机或恢复数据时，请另存完整备份。</view>
+    </block>
+    <block wx:elif="{{!blocked}}">
+      <view class="subhead">完整备份</view>
+      <view class="card form-card">
+        <view class="field">账本<text>{{name}}</text></view>
+        <view class="field">全部账单<text>{{all}} 笔</text></view>
+      </view>
+      <view class="copy">换手机或清理微信存储前，请保存包含账单、分类、支付方式、预算和设置的 JSON 文件。备份为明文，请妥善保管。</view>
+    </block>
+    <block wx:if="{{!blocked}}">
+      <view class="primary" bindtap="send">{{isCSV?'导出 CSV 文件':'导出 JSON 备份'}}</view>
+      <view class="quiet-action" bindtap="send" data-copy="1">{{isCSV?'复制表格文本':'复制备份文本'}}</view>
+    </block>
+    <block wx:if="{{!isCSV && !demo}}">
+      <view class="subhead">恢复备份</view>
+      <view class="copy">从聊天记录选择 JSON 文件，或粘贴备份文本。确认后整本替换，建议先导出当前账本。</view>
+      <view class="secondary" bindtap="choose">选择备份文件</view>
+      <view class="quiet-action" bindtap="paste">{{paste?'取消粘贴':'粘贴备份文本'}}</view>
+      <block wx:if="{{paste}}"><textarea class="card restore" placeholder="在此粘贴完整的 JSON 备份" maxlength="-1" bindinput="input" value="{{text}}"/><view class="primary" bindtap="restoreText">检查备份</view></block>
+    </block>
+  </view>
+</view>

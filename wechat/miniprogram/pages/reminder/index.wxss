@@ -1,0 +1,6 @@
+.reminder-hero {margin-top:19rpx;padding:24rpx 35rpx;border-radius:33rpx;background:linear-gradient(130deg,#fff0cd,#f3e9ff);color:#563c36;}
+.reminder-time {font-size:78rpx;font-weight:700;}
+.reminder-hero image {width:235rpx;height:210rpx;}
+.local-flag {background:#efece8;color:#827a70;font-size:25rpx;padding:12rpx 25rpx;border-radius:36rpx;}
+.local-flag.on {background:#ffcf52;color:#4a3215;}
+.reminder-wx {padding:29rpx;}

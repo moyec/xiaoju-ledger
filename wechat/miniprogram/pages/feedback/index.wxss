@@ -1,0 +1,163 @@
+.feedback-tabs {
+  margin: 16rpx 0 22rpx;
+  padding: 6rpx;
+  border-color: #ede3d5;
+  border-radius: 26rpx;
+}
+.feedback-tabs view {
+  padding: 15rpx 2rpx;
+  font-size: 28rpx;
+  border-radius: 21rpx;
+}
+.note-hero {
+  background: linear-gradient(116deg, #fff4db, #ffe7b1);
+  border-radius: 30rpx;
+  padding: 18rpx 28rpx 18rpx 32rpx;
+  margin-top: 22rpx;
+}
+.note-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #492d14;
+}
+.note-sub {
+  margin-top: 9rpx;
+  color: #805022;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+.note-cat {
+  width: 165rpx;
+  height: 142rpx;
+  margin-left: 15rpx;
+}
+.empty .note-cat {
+  width: 230rpx;
+  height: 203rpx;
+  margin: 26rpx auto;
+}
+.note-options {
+  margin: 18rpx 0 28rpx;
+  justify-content: space-between;
+}
+.option {
+  width: 31.7%;
+  text-align: center;
+  padding: 17rpx 0;
+  font-size: 28rpx;
+  color: #62564b;
+  background: #fff;
+  border: 2rpx solid #eee7df;
+  border-radius: 22rpx;
+}
+.option.picked {
+  background: #fff3cf;
+  color: #70470b;
+  border-color: #f4bf48;
+  font-weight: 600;
+}
+.note-form, .note-card {
+  padding: 26rpx 28rpx;
+}
+.note-input {
+  width: 100%;
+  height: 224rpx;
+  line-height: 1.6;
+  margin: 20rpx 0 12rpx;
+}
+.note-count {
+  text-align: right;
+}
+.note-tip {
+  margin: 16rpx 8rpx;
+  line-height: 1.6;
+}
+.note-foot {
+  text-align: center;
+  margin-top: 21rpx;
+}
+.note-tools {
+  padding: 0 8rpx;
+  min-height: 64rpx;
+}
+.note-link {
+  padding: 14rpx 0;
+  font-size: 28rpx;
+  color: #935709;
+  font-weight: 550;
+}
+.note-time {
+  margin-top: 9rpx;
+  font-size: 24rpx;
+}
+.note-content {
+  margin-top: 17rpx;
+  line-height: 1.65;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+.note-status {
+  font-size: 24rpx;
+  color: #884e08;
+  padding: 7rpx 18rpx;
+  background: #fff1ca;
+  border-radius: 30rpx;
+}
+.note-status.answered {
+  background: #e5f7e8;
+  color: #13633f;
+}
+.note-answer {
+  border-radius: 20rpx;
+  background: #fff7e7;
+  padding: 22rpx;
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #54381c;
+}
+.note-answer image {
+  height: 34rpx;
+  width: 34rpx;
+  margin-right: 10rpx;
+}
+.note-pager {
+  padding: 16rpx 10rpx;
+}
+
+.feedback-tabs .chosen { color: #fff; background: linear-gradient(105deg,#ff8933,#f46b1c); }
+.feedback-tabs view { position: relative; }
+.unread-dot { display: inline-block; margin: 0 0 9rpx 9rpx; height: 13rpx; width: 13rpx; border-radius: 50%; background: #f87828; }
+.chosen .unread-dot { background: white; }
+.conversation-hero { background: linear-gradient(105deg,#fff1de,#ffe1be); min-height: 233rpx; margin-bottom: 22rpx; }
+.conversation-hero .note-cat { width: 242rpx; height: 186rpx; }
+.note-tools .note-link, .note-open .note-link { display:flex; align-items:center; color:#df5b17; }
+.note-open { margin-top: 18rpx; }
+.note-open .chev { margin-left: 12rpx; border-color:#fb8030; }
+.note-at { margin-left: auto; font-weight: 400; font-size: 23rpx; }
+.note-status.has-new { color:#d45106; background:none; font-weight:600; }
+.has-new::before { content:''; display:inline-block; width:12rpx; height:12rpx; border-radius:50%; margin-right:12rpx; background:#ec6217; }
+.note-kind text:first-child { background:#fff0d8; color:#a04a0e; font-weight:600; font-size:26rpx; padding:9rpx 17rpx; margin-right:20rpx; border-radius:15rpx; }
+.note-card { margin: 12rpx 0 28rpx; padding:28rpx 32rpx 18rpx; border-radius:34rpx; }
+.note-card .note-content { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.note-card .topic { font-size:32rpx; font-weight:610; margin-top:28rpx; -webkit-line-clamp:2; }
+.note-answer .bold { color:#9d511a; }
+.note-card .note-answer { padding:22rpx 26rpx; }
+.note-card .note-link { color:#d9530d; }
+.note-open .muted, .note-foot { font-size:26rpx; }
+
+/* 两个小尺寸线性图标使用 Lucide 路径，许可见项目根目录 Lucide-LICENSE.txt。 */
+.note-filter { color:#4b4542; font-size:28rpx; font-weight:600; }
+.note-tools .note-link { color:#77726e; font-size:26rpx; font-weight:400; }
+.refresh-symbol,.shield-symbol { width:28rpx; height:28rpx; margin-right:12rpx; background-size:contain; }
+.refresh-symbol { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23807872%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012a9%209%200%200%201%209-9%209.75%209.75%200%200%201%206.74%202.74L21%208%22%2F%3E%3Cpath%20d%3D%22M21%203v5h-5%22%2F%3E%3Cpath%20d%3D%22M21%2012a9%209%200%200%201-9%209%209.75%209.75%200%200%201-6.74-2.74L3%2016%22%2F%3E%3Cpath%20d%3D%22M8%2016H3v5%22%2F%3E%3C%2Fsvg%3E"); }
+.shield-symbol { background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23807872%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2013c0%205-3.5%207.5-7.66%208.95a1%201%200%200%201-.67-.01C7.5%2020.5%204%2018%204%2013V6a1%201%200%200%201%201-1c2%200%204.5-1.2%206.24-2.72a1.17%201.17%200%200%201%201.52%200C14.51%203.81%2017%205%2019%205a1%201%200%200%201%201%201z%22%2F%3E%3Cpath%20d%3D%22m9%2012%202%202%204-4%22%2F%3E%3C%2Fsvg%3E"); }
+.privacy { display:flex; align-items:center; justify-content:center; margin-top:68rpx; color:#847d77; }
+.note-kind text:first-child { background:#fff1de; color:#ae500d; }
+.note-kind .muted { font-size:25rpx; }
+.note-card .note-answer { background:#fff6e8; }
+.note-card .topic { line-height:1.45; }
+.note-card .note-answer .note-content { color:#453f39; }
+.note-card .note-open { margin-top:24rpx; }
+.conversation-hero { padding-left:39rpx; }
+.conversation-hero .note-sub { max-width:317rpx; line-height:1.75; margin-top:23rpx; font-weight:500; }
+.conversation-hero .note-title { font-size:36rpx; }

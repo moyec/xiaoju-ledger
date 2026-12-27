@@ -1,0 +1,27 @@
+<view class="hero cash-card">
+  <image wx:if="{{outfit}}" class="diary {{outfit!=='diary'?'outfit-cat':''}}" bindtap="navigate" data-page="kitten" src="/assets/{{outfit}}.png" mode="aspectFit"/>
+  <view class="hero-top row">
+    <picker mode="date" fields="month" value="{{month}}" start="1900-01" end="2199-12" bindchange="monthChanged"><view class="month">{{mt}}<image class="down" src="/assets/down.png"/></view></picker>
+    <view class="eye-hit" bindtap="toggleHide" aria-label="切换金额可见性"><image class="eye" mode="aspectFit" src="/assets/eye.png"/><view wx:if="{{hide}}" class="slash"></view></view>
+  </view>
+  <view class="hero-label">本月支出</view>
+  <view class="hero-value {{out.length>8?'smaller':''}} {{out.length>10?'smallest':''}} {{out.length>15?'huge':''}}"><text>¥</text>{{out}}</view>
+  <view class="cash-bottom"><view>收入<text class="{{income.length>14?'long very-long':income.length>9?'long':''}}">{{income}}</text></view><view>结余<text class="{{net.length>14?'long very-long':net.length>9?'long':''}}">{{net}}</text></view></view>
+</view>
+<view class="hint spread" wx:if="{{dailyTip}}"><view class="row" bindtap="add"><image src="/assets/bell.png" class="ico"/>今天还没记账，记一笔 ›</view><view bindtap="dismissDaily">今天略过</view></view>
+<view class="card budget-strip" bindtap="toBudget" hover-class="pressed">
+  <view class="spread"><text class="section-title">本月预算</text><view class="row">{{budget.active?(budget.exceeded?'超出 ¥':'剩余 ¥')+budget.amount:'设置预算'}}<view class="chev"></view></view></view>
+  <view class="track"><view class="bar {{budget.exceeded?'red':''}}" style="width:{{budget.active?budget.fill:0}}%"></view></view>
+</view>
+<view class="row shortcut-line">
+  <view class="shortcut-label row" bindtap="routines"><image mode="aspectFit" src="/assets/pencil.png"/>快捷记账</view>
+  <view wx:for="{{quick}}" wx:key="id" class="quick-pill ellipsis" data-id="{{item.id}}" bindtap="quickEntry">{{item.title}} {{item.amount}}</view>
+  <view wx:if="{{!quick.length}}" class="muted grow" bindtap="routines">＋ 添加模板</view>
+  <view class="shortcut-cycle row" bindtap="routines" data-key="rules"><image src="/assets/dates.png" mode="aspectFit"/>{{due?due+' 待记':'周期'}}</view>
+</view>
+<view class="card ledger-card">
+  <view class="tools row"><view class="tool-hit" bindtap="search" aria-label="搜索账单"><image class="tool" mode="aspectFit" src="/assets/search.png"/></view><view class="tool-hit" bindtap="calendar" aria-label="记账日历"><image class="tool" src="/assets/calendar.png"/></view></view>
+  <view wx:if="{{!count}}" class="section-title ledger-empty-title">账单明细</view>
+  <include src="../rows.wxml"/>
+  <view wx:if="{{!count}}" class="empty"><image class="empty-art" src="/assets/receipt.png" mode="aspectFit"/><view>这个月还没有账单</view><view class="mini-action" bindtap="add">＋ 记一笔</view><view wx:if="{{empty && !demo}}" class="quiet-action" bindtap="demo">体验示例账本</view></view>
+</view>

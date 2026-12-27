@@ -1,0 +1,9 @@
+<view wx:for="{{groups}}" wx:for-item="day" wx:key="date" class="day-block">
+  <view class="day-head"><text class="section-title">{{day.label}}</text><text class="muted">{{day.short}}</text></view>
+  <view wx:for="{{day.rows}}" wx:key="id" class="record-row" data-id="{{item.id}}" bindtap="detail" bindlongpress="repeatRecord" hover-class="pressed">
+    <view class="round-icon i-{{item.icon}}"><image src="/assets/{{item.icon}}.png" mode="aspectFit"/></view>
+    <view class="record-copy"><view class="grow"><view class="record-title ellipsis">{{item.title}}</view><view class="record-time ellipsis">{{item.time}}{{showPayment?' · '+item.payment:''}}</view></view>
+      <text class="record-value {{item.kind==='in'?'green':''}}">{{item.value}}</text></view>
+  </view>
+</view>
+<view wx:if="{{more}}" class="muted more">向上滑动查看更多</view>
